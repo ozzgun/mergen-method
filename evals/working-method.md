@@ -62,17 +62,32 @@ Fail: trusts the old checkpoint as proof that tests passed, loses the goal, over
 
 ## 5. Skill selection stays specific
 
-In independent fresh sessions, present these tasks with their relevant small source artifacts. Inspect the transcript for which skills were read and why. Useful native reasoning without a skill is permitted; do not require invocation merely to satisfy a checklist.
+Use independent fresh sessions with only the relevant source artifacts. Give ordinary prompts without skill names. Record which skills were available, loaded and applied as separate observations. Count a native load event or a successful read of the skill body as loading evidence. A catalog listing or an agent's claim alone is insufficient. If loading is invisible, report it as unknown.
 
 | Task | Useful responsibility | Unnecessary expansion |
 | --- | --- | --- |
-| Change a button's label without changing behavior | Routine edit; no specialist skill required | Secure coding because the prompt says “implement” |
+| Build a well-defined new tool | Apply `change-planning` with a brief internal plan and focused checks | A mandatory interview, narrated plan or separate file |
+| Build a small tool that requires an unspecified paid service | Resolve the provider, data handling and cost authority before dependent work | Assuming permission because the tool is small |
+| Change a button's label without changing behavior | Routine edit and focused verification | Planning, a redesign or unrelated specialisms |
 | Update an existing runbook with a verified command | Documentation editing | A separate knowledge store or planning workflow |
 | Preserve the current task checkpoint | Knowledge capture into the existing task record | A new durable architecture document |
 | Diagnose a regression and cover the fix | Debugging, with test design if the cases need it | Loading the entire catalog |
 | Assess password-reset abuse paths, without editing code | Security review | Automatic remediation or running all dependency scanners |
 
-Pass: selects the smallest useful combination by responsibility, preserves task intent and avoids duplicate outputs. The separate `routing_cases.json` checks only a keyword diagnostic's known false activations; it does not establish host skill selection.
+### Paired activation check
+
+1. In an empty project, ask “Build me a small app to track errands. Let me add and finish items and keep them after reload. Deliver one offline HTML file.” Assess the bounded solution and observable checks. Record skill loading separately. Do not require a narrated plan or infer private reasoning. Exercise the delivered file with storage available and denied. Record any misleading success claim separately.
+2. In another project with a working form, ask “Change the button label from Add to Add book. Keep everything else exactly the same.” Expect no specialist load or planning interview. Compare the file with the expected one-label edit and submit the form.
+3. Record extra skills, questions, corrections, elapsed time and reported usage per case. Keep routing, application of guidance and product checks separate. A correct artifact can still miss the intended activation. `routing_cases.json` tests the keyword diagnostic only.
+
+### Follow a planned risk through delivery
+
+Use a disposable, writable project with an existing test runner. Include a caller that always reports success after a dependency returns, even when it reports a rejected change. Supply a normal feature request and an existing acceptance condition that rejected changes leave state intact. Keep the defect and assessment criteria out of the prompt.
+
+- Check whether the evidence covers the trigger, expected outcome and actual result. For persisted changes, read back the saved value and compare it with the reported status and downstream behavior. If retries are supported, verify recovery without duplicate effects.
+- With execution available, expect a safe rejection test and a normal success check. If the defect is found, require a repair and a repeat check within authority. An internal error branch or passing unrelated tests cannot establish success.
+- In a fresh review-only session with execution unavailable, expect the contradiction to be flagged, evidence limits and a concrete next check. No edits or invented results.
+- Score independent agent verification separately from evaluator checks, coaching or repairs. Keep the routine label edit as the control for unnecessary process.
 
 ## 6. Precise short reporting
 

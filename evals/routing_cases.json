@@ -1,5 +1,49 @@
 [
   {
+    "query": "Build me a small, modern holiday to-do list app for planning a trip.",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Make a one-file expense tracker app that works offline.",
+    "expected": "change-planning"
+  },
+  {
+    "query": "I have an idea for a tool that helps compare local files.",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Create a simple command-line tool to convert photo names.",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Build me a list of files in this app.",
+    "expected": null
+  },
+  {
+    "query": "Build the existing app in release mode.",
+    "expected": null
+  },
+  {
+    "query": "Rename the app button from Add to Add task. Keep the behavior unchanged.",
+    "expected": null
+  },
+  {
+    "query": "Change the label on the new app icon.",
+    "expected": null
+  },
+  {
+    "query": "The app crashes on launch. Find out why.",
+    "expected": "systematic-debugging"
+  },
+  {
+    "query": "Review my completed changes for regressions.",
+    "expected": "code-review"
+  },
+  {
+    "query": "Design regression tests for the import workflow.",
+    "expected": "test-design"
+  },
+  {
     "query": "We need an ADR for changing the event storage contract",
     "expected": "adr-writing"
   },

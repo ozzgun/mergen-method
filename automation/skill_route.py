@@ -19,8 +19,11 @@ KEYWORDS={
 'database-migration':['database schema migration','schema migration','data migration','expand contract'],
 }
 PRODUCT_GOAL = re.compile(
-    r'\b(?:(?:build|deliver|implement) (?:a |the |our )?(?:complete|full|entire|new)|'
-    r'complete (?:the|our)) (?:[\w-]+ ){0,3}(?:product|app|application|platform)\b'
+    r'\b(?:(?:build|make|create|deliver|implement) (?:me |us )?'
+    r'(?:an? |(?:the |our )?(?:complete|full|entire|new) )|'
+    r'complete (?:the|our) |idea for an? )'
+    r'(?:(?!(?:of|in|for|existing|release|with)\b)[\w-]+,? ){0,5}'
+    r'(?:product|app|application|platform|tool)\b'
     r'(?! (?:name|label|title|icon|button)\b)'
 )
 

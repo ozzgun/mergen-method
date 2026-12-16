@@ -1,7 +1,7 @@
 ---
 type: reference
 status: implemented
-updated: 2026-11-15
+updated: 2026-12-16
 ---
 
 # Working contract integration
@@ -18,12 +18,18 @@ The [repository entry point](../AGENTS.md) refers to the same contract used by b
 
 | Boundary | Selection |
 | --- | --- |
-| Planning / checkpointing | Plan a nontrivial change with `change-planning`; save or recover current task state with `knowledge-capture`. Both use the same task record. |
+| Planning / checkpointing | Apply `change-planning` automatically for new projects and consequential changes. Use `knowledge-capture` for checkpoints and recovery. Share a task record when needed. |
 | Knowledge / documentation / ADR | Decide whether and where a discovery belongs with `knowledge-capture`; edit a known durable document with `documentation-management`; use `adr-writing` only for a qualifying decision. |
 | Debugging / testing | Diagnose an unknown cause with `systematic-debugging`; design coverage for known behavior with `test-design`. Combine only when both procedures are needed. |
 | Secure coding / security review / dependencies | Implement sensitive logic, assess threat/abuse paths, or investigate dependency advisories respectively. Ordinary implementation does not activate all three. |
 
-Use the smallest set of skills that covers the request. The [working-method cases](../evals/working-method.md) show how to review these choices. The host controls automatic skill selection.
+Scale planning to uncertainty, complexity and risk. A fully specified unit converter can use a brief internal plan and focused checks. If the same tool must send customer data to an unspecified service, resolve that decision first. A label-only change can go straight to a focused edit and check. The [working-method cases](../evals/working-method.md) show how to review these choices. The host controls automatic skill selection.
+
+## Verifying material risks
+
+When a failure could change the outcome, pair its trigger with the expected result and a safe check. Follow the result through the last caller. If a service rejects an update, confirm the saved record remains unchanged, downstream readers see the original value and the user sees the rejection. When retry is supported, restore service and verify that a retry applies the change exactly once.
+
+Before closing the task, reconcile those risks with observed results. If a check fails, fix it and repeat the check within scope. If unresolved, explain the impact and the smallest remaining check. Keep this in the conversation or existing checkpoint. Routine edits need no separate risk record or extra skill loads.
 
 ## Task state and migration
 

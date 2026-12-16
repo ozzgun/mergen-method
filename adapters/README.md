@@ -8,7 +8,7 @@ Reviewed 2026-11-15. [Contract v1](../docs/ADAPTER_CONTRACT.md) defines the mach
 | [Codex](codex.json) | 0.167.1; environment-home isolation failed native listing | Config root `AGENTS.md` | Shared-root path documented; isolated Windows loading unqualified |
 | [Copilot](copilot.json) | 1.0.77; policy and one skill body loaded in a fresh isolated session | Config root `copilot-instructions.md` | Native shared `~/.agents/skills`; all 12 listed |
 
-These observations describe specific host versions during adapter development. They do not establish that Mergen Method 1.0.0 loads on every platform. See [installation](../docs/INSTALLATION.md) for paths and the [qualification protocol](../docs/ADAPTER_CONTRACT.md#native-qualification-protocol) for independent checks.
+These observations describe specific host versions during adapter development. A later [Codex CLI 0.177.4 project check](../evals/holiday-checklist.md) verified access to the installed contract and skill files in a restricted Windows session. That observation is specific to the tested revision and scope. See [installation](../docs/INSTALLATION.md) for paths and the [qualification protocol](../docs/ADAPTER_CONTRACT.md#native-qualification-protocol) for independent checks.
 
 ## Claude
 

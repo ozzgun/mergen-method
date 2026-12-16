@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Diagnose a failing test, crash, regression or incorrect runtime behavior using reproducible evidence and root-cause analysis. Not for initial feature design.
+description: Find out why a test fails, an app crashes or behavior is wrong. Reproduce and isolate the cause. Skip initial design and known routine edits.
 ---
 
 # Systematic debugging

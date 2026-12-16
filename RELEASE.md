@@ -6,8 +6,8 @@
 4. Extract to a fresh directory. From that directory preview, install, diagnose and remove both scopes in disposable roots. Compare resources, test conflicts and check preservation of unrelated files. Verify Git snapshots with LF and CRLF checkouts, partial removal refusal and recovery after an interrupted journal write. Record the source commit and archive SHA-256.
 5. A local package is separate from a public release. Only tag, push, publish or enable services with the repository owner's approval.
 
-Example for 1.0.0 after creating a local `dist` directory.
+Example for 1.0.1 after creating a local `dist` directory.
 
 ```sh
-git archive --format=zip --prefix=mergen-method-1.0.0/ --output=dist/mergen-method-1.0.0.zip HEAD
+git archive --format=zip --prefix=mergen-method-1.0.1/ --output=dist/mergen-method-1.0.1.zip HEAD
 ```

@@ -191,7 +191,7 @@ def plan(root, project, selected=None, copy_skills=None, remove=False):
         for relative in sorted(instruction_paths):
             prefix = '../' * (len(PurePosixPath(relative).parts) - 1)
             payload = (shared.BEGIN + b'# Mergen Method\n\n'
-                + f'Read the [common working contract]({prefix}.agents/mergen/WORKING_CONTRACT.md) before substantial work, within the host instruction hierarchy. Preserve project instructions outside this block.\n\n'.encode()
+                + f'Read the [common working contract]({prefix}.agents/mergen/WORKING_CONTRACT.md) for new projects and substantial work. Apply its skill selection rules within the host instruction hierarchy. Preserve project instructions outside this block.\n\n'.encode()
                 + b'Project-root paths: skills `.agents/skills/`; helpers `.agents/mergen/helpers/`; optional templates `.agents/mergen/templates/`; ownership/version `.agents/mergen/manifest.json`. References to `automation/<helper>` or bare helper filenames resolve to `.agents/mergen/helpers/<helper>` here. Run helpers with Python 3 and an explicit project path.\n\n'
                 + b'For a new project, establish the brief and consequential choices before choosing a stack. For an existing project, inspect current foundations and propose alignment before changing them. Map repository responsibilities and integration order when several repositories form one product. Reuse one existing plan/progress record; instantiate templates only when useful. Installation grants no permission to push, create issues/PRs, merge or deploy.\n' + shared.END)
             add(relative, payload, 'generated')

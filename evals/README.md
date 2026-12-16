@@ -8,6 +8,14 @@ The [project matrix](project-matrix/README.md) covers new/existing projects with
 
 The [adapter contract fixture](adapters/README.md) exercises a fictional fourth host through the same manifest validator and location preview. It demonstrates extensibility without native discovery or model calls.
 
+## Planning, implementation and repairs
+
+The [household inventory benchmark](household-inventory.md) compares Native Codex, two Mergen versions, BMAD and GSD on 25 completed tasks with GPT-6.3 Astra at high reasoning effort. Read the stage scores separately. The report covers testable plans, migration and recovery, retained regression tests, anonymous review, token usage and an interrupted run.
+
+## Live build comparison
+
+The [holiday checklist benchmark](holiday-checklist.md) records a 12-case Codex experiment with native guidance, Mergen, BMAD Build and GSD Quick. It includes the prompt, limits, scoring criteria and per-case results. The independent product checks and the builder's own verification are scored separately. This was a manual benchmark outside CI.
+
 ## Read-only smoke evaluations
 
 Structural checks always run locally without API calls. A real Claude/Codex evaluation is **opt-in** and may incur model fees. The evaluator deliberately defaults to a dry-run plan, runs read-only scenarios, limits turns where supported, and records CLI-reported usage when available. Its string-based signals are only a weak smoke test: inspect the answers manually, compare against an identical no-toolkit baseline, and record context errors, successful tests, and costs. Never treat these signals as proof of activation.

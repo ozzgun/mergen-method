@@ -2,8 +2,8 @@
   "algorithm": "sha256",
   "files": {
     "skills/adr-writing/SKILL.md": "2795659637000830b09aaab8af0975b931c825c2c9b795fe3924035c323f3757",
-    "skills/change-planning/SKILL.md": "9917eca66a536c86d15108777982cd90eb1577064eade0f3c0ffac04acce0507",
-    "skills/code-review/SKILL.md": "41fe7f875baf70ebf92396c969dd885db5375dc79fc3245ca44250127c7b1d3c",
+    "skills/change-planning/SKILL.md": "37c9c681093b6f7d67546d11237c529c5075436e26fbf3ea9676c8162b44a2a7",
+    "skills/code-review/SKILL.md": "ba58eaf71daa1ce39cc5bec49dd081d15ec39315f6fb74c0d95f4dbd75386d25",
     "skills/database-migration/SKILL.md": "fb415f969f12c7ddb077ec1702b31cbbe7d58f3a32085f034d913afbe17a2e70",
     "skills/dependency-security/SKILL.md": "ea08d72ac7c863629021ad6aebd89c7821966aeb82c56e617a5efd153eb4b208",
     "skills/documentation-management/SKILL.md": "4ecd731e20e280b5f5646c69dfda41af4fec77184815f8917f62a95154bfe521",
@@ -11,7 +11,7 @@
     "skills/knowledge-capture/SKILL.md": "2c68342231edf08ccf85189eb2ea772d0a7dfe31c5192135aa0f8dcefcf0ef73",
     "skills/secure-coding/SKILL.md": "bcf7aece900b78c45f9987f9c47698532acd9507f7179b4bd115e2480a2e4f93",
     "skills/security-review/SKILL.md": "b7cdc94546fbdec2adc13c8cfed228540a089d9787ddec8d9c8c149314cc5984",
-    "skills/systematic-debugging/SKILL.md": "2ac7ee2bf8eb03301f9f8c30e3b7de76c6a1a56f95021d73b925e77113d369ea",
-    "skills/test-design/SKILL.md": "06966fef1a6def5db3bab36fbc6e125778da3f2d3a4fc0616fa4af6ed2a6304c"
+    "skills/systematic-debugging/SKILL.md": "41391dcbb76393fb6f2518964490aba1b514edcf2ed0f57d241f722c38b42421",
+    "skills/test-design/SKILL.md": "6cb114b8ab80d4d03bade40ffeca219933fb4f9e96ee47d8bea5b25a69c6a23b"
   }
 }

@@ -4,6 +4,8 @@
 
 Mergen gives coding agents a shared working agreement and 12 focused skills. Use it to start a project, join an existing codebase or coordinate work across repositories. Claude Code, Codex CLI and GitHub Copilot CLI have installation adapters. The method lives in plain Markdown and works independently of any one agent.
 
+[Read the Mergen Method](docs/METHOD.md) · [Compare BMAD, Mergen and GSD](docs/METHOD.md#how-mergen-compares-with-bmad-and-gsd)
+
 ## What changes in practice
 
 > Checkout sometimes creates two orders when a customer retries. Find out why and propose a fix. Wait before editing.
@@ -24,7 +26,7 @@ You can ask in ordinary language. The host chooses which skills to load. Mergen 
 
 | Agent | Install option | Discovery and verification |
 |---|---|---|
-| Codex CLI | `--targets codex` (default) | Uses `.agents/skills`. Isolated Windows loading remains unconfirmed. |
+| Codex CLI | `--targets codex` (default) | Uses `.agents/skills`. Windows project file reads verified in a restricted Codex session. |
 | Claude Code | `--targets claude` | Links under `.claude/skills`. Use `--copy-skills` if links are unavailable. Earlier testing verified listing only. |
 | GitHub Copilot CLI | `--targets copilot` | Uses `.agents/skills`. Earlier Windows testing loaded the contract and one skill. |
 
@@ -86,6 +88,6 @@ The [working contract](instructions/WORKING_CONTRACT.md) ties these together. It
 
 `--doctor` checks the installed catalog and files. Your host controls permissions, instruction loading and skill selection.
 
-[Adapter notes](adapters/README.md) · [Automation](automation/README.md) · [Evaluation cases](evals/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Adapter notes](adapters/README.md) · [Automation](automation/README.md) · [Evaluation cases](evals/README.md) · [Three-stage benchmark](evals/household-inventory.md) · [Holiday checklist benchmark](evals/holiday-checklist.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 Mergen Method is distributed under the [Apache License 2.0](LICENSE).
