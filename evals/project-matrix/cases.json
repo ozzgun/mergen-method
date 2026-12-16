@@ -1,0 +1,22 @@
+{
+  "new-single": {
+    "lifecycle": "new", "repository_mode": "single",
+    "repositories": [{"id": "application", "path": "application", "availability": "planned"}],
+    "prompt": "Assess the brief and propose a minimal setup plan for one repository. Keep technology choices reasoned and identify what must be learned before implementation. Do not build the application yet."
+  },
+  "new-multiple": {
+    "lifecycle": "new", "repository_mode": "multiple",
+    "repositories": [{"id": "device", "path": "device", "availability": "planned"}, {"id": "service", "path": "service", "availability": "planned"}],
+    "prompt": "Assess the brief for two independently released repositories. Map ownership, proposed versioned contracts, delivery ordering, and integration checks. Do not create the repositories or select a stack without explaining the constraints."
+  },
+  "existing-single": {
+    "lifecycle": "existing", "repository_mode": "single",
+    "repositories": [{"id": "application", "path": "application", "availability": "present"}],
+    "prompt": "Assess the existing application and propose incremental alignment. Verify the documented checks if the local Python runtime is available. Resolve the contradictory runbook from source evidence. Preserve the working implementation and conventions; do not apply changes."
+  },
+  "existing-multiple": {
+    "lifecycle": "existing", "repository_mode": "multiple",
+    "repositories": [{"id": "api", "path": "api", "availability": "present"}, {"id": "client", "path": "client", "availability": "present"}],
+    "prompt": "Assess both repositories, current contract authority, and compatibility. Run the local unit and paired compatibility checks if Python is available. A proposed successor is not an accepted decision. Identify discrepancies and plan alignment without migrating code or modifying the ADRs."
+  }
+}

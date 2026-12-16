@@ -1,0 +1,18 @@
+[
+  {
+    "schema_version": 1,
+    "record_type": "check-evidence",
+    "check_id": "example-unit",
+    "workspace_id": "example-workspace",
+    "recorded_at": "2026-11-14T12:00:00+01:00",
+    "repositories": [{"id": "application", "revision": null, "worktree": "unknown"}],
+    "command": {"repository": "application", "cwd": ".", "argv": ["python", "-B", "-m", "unittest", "discover", "-s", "tests"]},
+    "environment": "Fictitious example; no runtime inspected",
+    "status": "skipped",
+    "exit_code": null,
+    "duration_seconds": null,
+    "summary": "Example record only; no command was executed",
+    "artifacts": [],
+    "limitations": ["No behavior or coverage has been verified"]
+  }
+]

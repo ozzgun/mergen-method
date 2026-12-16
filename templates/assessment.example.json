@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "record_type": "assessment",
+  "assessment_id": "example-assessment",
+  "workspace_id": "example-workspace",
+  "recorded_at": "2026-11-14T12:00:00+01:00",
+  "scope": ["application"],
+  "findings": [
+    {"id": "unit-coverage", "category": "engineering", "certainty": "information-gap", "impact": "medium", "summary": "Unit behavior has not been checked in this example", "sources": [], "check_ids": ["example-unit"], "action": "investigate", "recommendation": "Run the documented check in an available runtime before assessing correctness"}
+  ],
+  "alignment_steps": [
+    {"id": "verify-unit", "finding_ids": ["unit-coverage"], "depends_on": [], "action": "Establish the runtime and execute the documented unit check", "acceptance": ["Observed command result and limitations are recorded"]}
+  ]
+}

@@ -1,0 +1,70 @@
+name: mergen-quality
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cross-platform:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.9', '3.13']
+        # setup-python provides CPython 3.9 for Ubuntu 24.04, but not 26.04.
+        exclude:
+          - os: ubuntu-latest
+            python-version: '3.9'
+        include:
+          - os: ubuntu-24.04
+            python-version: '3.9'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Use physical temporary paths on macOS
+        if: runner.os == 'macOS'
+        run: |
+          echo "TMPDIR=$(cd "$RUNNER_TEMP" && pwd -P)" >> "$GITHUB_ENV"
+      - name: Validate skills and docs
+        run: |
+          python automation/adapters.py
+          python automation/project_eval.py metrics --verify
+          python automation/skill_lint.py
+          python automation/skill_route.py --eval
+          python automation/docs_lint.py .
+      - name: Validate skill manifest and instruction budget
+        run: |
+          python automation/skill_provenance.py
+          python automation/token_budget.py --max-skill-chars 2000
+          python automation/agent_eval.py --agent codex --repo .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Test both scopes in disposable directories
+        run: |
+          set -eu
+          if [ "$RUNNER_OS" = macOS ]; then RUNNER_TEMP="$TMPDIR"; fi
+          mkdir -p "$RUNNER_TEMP/mergen-project"
+          for mode in project global; do
+            if [ "$mode" = project ]; then
+              set -- --project "$RUNNER_TEMP/mergen-project"
+            else
+              set -- --global --home "$RUNNER_TEMP/mergen-home"
+            fi
+            python install.py "$@" --targets all --copy-skills --dry-run
+            python install.py "$@" --targets all --copy-skills
+            python install.py "$@" --doctor
+            python install.py "$@" --remove
+          done

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "task_id": "repository-navigation",
+  "objective": "Create a concise navigation guide for a new contributor.",
+  "status": "active",
+  "updated_at": "2026-11-15T12:00:00+01:00",
+  "workspace": {
+    "id": "example-workspace",
+    "repositories": [{"id": "application", "path": ".", "revision": null}]
+  },
+  "scope": {
+    "in": ["Document current component entry points and verification commands."],
+    "out": ["Changing application behavior or reorganizing source files."],
+    "references": []
+  },
+  "acceptance": [
+    {"id": "navigation", "description": "A contributor can locate the relevant component and checks.", "status": "pending", "evidence": []}
+  ],
+  "checkpoint": "Scope is settled. Plan: 1. Inspect the existing entry point and authoritative facts (current). 2. Draft the navigation guide. 3. Verify its links and commands against observed evidence.",
+  "next_action": "Read the existing repository instructions and identify the documented component map.",
+  "blockers": [],
+  "deferred": []
+}

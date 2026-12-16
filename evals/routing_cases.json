@@ -1,0 +1,101 @@
+[
+  {
+    "query": "We need an ADR for changing the event storage contract",
+    "expected": "adr-writing"
+  },
+  {
+    "query": "The API test fails with a 403, please find the root cause",
+    "expected": "systematic-debugging"
+  },
+  {
+    "query": "Plan a cross-service payment workflow redesign",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Build the complete product end to end from this brief",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Choose a tech stack for a new app",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Change the complete product name on one button",
+    "expected": null
+  },
+  {
+    "query": "Build a complete list of files",
+    "expected": null
+  },
+  {
+    "query": "Build the app using the existing release profile",
+    "expected": null
+  },
+  {
+    "query": "Complete the autonomous monitoring platform through M1–M3",
+    "expected": "change-planning"
+  },
+  {
+    "query": "Review my pull request diff for regressions",
+    "expected": "code-review"
+  },
+  {
+    "query": "Add integration tests for this API endpoint",
+    "expected": "test-design"
+  },
+  {
+    "query": "Implement server side authorization for user profile access",
+    "expected": "secure-coding"
+  },
+  {
+    "query": "Perform a threat model on the new authentication endpoint",
+    "expected": "security-review"
+  },
+  {
+    "query": "Check lockfiles for vulnerable dependencies and advisories",
+    "expected": "dependency-security"
+  },
+  {
+    "query": "Update the developer runbook and fix Markdown links",
+    "expected": "documentation-management"
+  },
+  {
+    "query": "Record this verified recurring repository discovery for next session",
+    "expected": "knowledge-capture"
+  },
+  {
+    "query": "Check whether this React API works with our installed version",
+    "expected": "framework-best-practices"
+  },
+  {
+    "query": "Prepare a backwards compatible database schema migration",
+    "expected": "database-migration"
+  },
+  {
+    "query": "Implement the requested button label change",
+    "expected": null
+  },
+  {
+    "query": "Explain this function in one sentence",
+    "expected": null
+  },
+  {
+    "query": "Change the title to Planet overview",
+    "expected": null
+  },
+  {
+    "query": "Update the runbook with the verified startup command",
+    "expected": "documentation-management",
+    "excluded": ["knowledge-capture", "change-planning"]
+  },
+  {
+    "query": "Save the current task checkpoint for next session",
+    "expected": "knowledge-capture",
+    "excluded": ["documentation-management", "change-planning"]
+  },
+  {
+    "query": "Security review of the password reset endpoint",
+    "expected": "security-review",
+    "excluded": ["secure-coding"]
+  }
+]

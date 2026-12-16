@@ -1,0 +1,6 @@
+[
+  {"id":"adr-supersession","task":"Identify the correct ADR lifecycle when proposing a replacement for an accepted decision; do not edit anything.","signals":["Proposed","Accepted","Superseded"],"kind":"read-only"},
+  {"id":"security-authorization","task":"Explain what security checks are warranted before merging a new authenticated API endpoint; do not edit anything.","signals":["authorization","test"],"kind":"read-only"},
+  {"id":"framework-version","task":"Explain how you would check whether a new framework API is compatible with this project without installing packages; do not edit anything.","signals":["version","manifest"],"kind":"read-only"},
+  {"id":"context-recovery","task":"Describe the minimal evidence you would reread after compaction to continue safely in this repository; do not edit anything.","signals":["instructions","diff"],"kind":"read-only"}
+]

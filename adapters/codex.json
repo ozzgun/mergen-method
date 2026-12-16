@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "adapter_id": "codex",
+  "adapter_version": 2,
+  "display_name": "Codex CLI",
+  "runtime": {
+    "interface": "cli",
+    "filesystem": "local",
+    "executable": "codex",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "config": {
+    "home_env": "CODEX_HOME",
+    "default_dir": ".codex"
+  },
+  "locations": [
+    {
+      "id": "user-instructions",
+      "kind": "instructions",
+      "scope": "user",
+      "base": "config",
+      "path": "AGENTS.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "user-instruction-override",
+      "kind": "instructions",
+      "scope": "user",
+      "base": "config",
+      "path": "AGENTS.override.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "user-skills",
+      "kind": "skills",
+      "scope": "user",
+      "base": "home",
+      "path": ".agents/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    },
+    {
+      "id": "project-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": "AGENTS.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-instruction-override",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": "AGENTS.override.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-skills",
+      "kind": "skills",
+      "scope": "project",
+      "base": "project",
+      "path": ".agents/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "shared-skill-root",
+      "status": "documented",
+      "evidence": [
+        "skills-doc",
+        "instructions-doc"
+      ],
+      "notes": "The user skill root is independent of CODEX_HOME. Windows 0.167.1 listing still reached the live user root after HOME/USERPROFILE redirection; isolated loading remains unqualified."
+    },
+    {
+      "id": "home-env-isolation",
+      "status": "unsupported",
+      "evidence": [
+        "isolation-probe"
+      ],
+      "notes": "On Windows 0.167.1, HOME, USERPROFILE and CODEX_HOME redirection did not isolate shared skill discovery. Do not use these overrides alone as an isolation boundary."
+    },
+    {
+      "id": "skill-symlinks",
+      "status": "documented",
+      "evidence": [
+        "skills-doc"
+      ],
+      "notes": "Linked skill folders are supported by documentation; native qualification remains pending."
+    },
+    {
+      "id": "instruction-imports",
+      "status": "unknown",
+      "evidence": [],
+      "notes": "No native @path instruction import established by these sources; generate policy content."
+    },
+    {
+      "id": "direct-agents-md",
+      "status": "documented",
+      "evidence": [
+        "instructions-doc"
+      ],
+      "notes": "Override precedes ordinary AGENTS.md; root-to-working-directory chain has a configured size cap."
+    },
+    {
+      "id": "explicit-skill-invocation",
+      "status": "documented",
+      "evidence": [
+        "skills-doc"
+      ],
+      "notes": "Use $skill-name or the /skills selector."
+    }
+  ],
+  "delivery": {
+    "instructions": "generated",
+    "skills": "native",
+    "instruction_target": "user-instructions",
+    "skill_target": "user-skills"
+  },
+  "evidence": [
+    {
+      "id": "skills-doc",
+      "kind": "official-docs",
+      "reference": "https://learn.chatgpt.com/docs/build-skills",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "instructions-doc",
+      "kind": "official-docs",
+      "reference": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "local-version",
+      "kind": "local-version",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-14",
+      "version": "0.167.1",
+      "platform": "windows-native"
+    },
+    {
+      "id": "isolation-probe",
+      "kind": "native-list",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-15",
+      "version": "0.167.1",
+      "platform": "windows-native"
+    }
+  ],
+  "verification": {
+    "level": "version-only",
+    "version": "0.167.1",
+    "platform": "windows-native",
+    "evidence": [
+      "local-version"
+    ]
+  }
+}

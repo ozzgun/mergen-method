@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "adapter_id": "example-local",
+  "adapter_version": 1,
+  "display_name": "Fictional local host",
+  "runtime": {
+    "interface": "editor",
+    "filesystem": "local",
+    "executable": null,
+    "version_args": []
+  },
+  "config": {
+    "home_env": null,
+    "default_dir": ".example-agent"
+  },
+  "locations": [
+    {
+      "id": "global-policy",
+      "kind": "instructions",
+      "scope": "user",
+      "base": "config",
+      "path": "POLICY.md",
+      "evidence": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "global-skills",
+      "kind": "skills",
+      "scope": "user",
+      "base": "config",
+      "path": "workflows",
+      "evidence": [
+        "fixture"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "explicit-skill-invocation",
+      "status": "unknown",
+      "evidence": [],
+      "notes": "Fictional host has no established invocation syntax."
+    }
+  ],
+  "delivery": {
+    "instructions": "generated",
+    "skills": "native",
+    "instruction_target": "global-policy",
+    "skill_target": "global-skills"
+  },
+  "evidence": [
+    {
+      "id": "fixture",
+      "kind": "fixture",
+      "reference": "evals/adapters/README.md",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    }
+  ],
+  "verification": {
+    "level": "not-run",
+    "version": null,
+    "platform": null,
+    "evidence": []
+  }
+}

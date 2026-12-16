@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scope": "fixture inputs only; LF-normalized; not model usage or performance",
+  "cases": {
+    "new-single": {
+      "files": {
+        "BRIEF.md": {
+          "characters": 427,
+          "normalized_utf8_bytes": 427,
+          "sha256": "603e64569f0ad40c4de62588c2bcd11bfe1a3d4bfe3f3b8ee7dd534beb4034ae"
+        }
+      },
+      "file_count": 1,
+      "characters": 427
+    },
+    "new-multiple": {
+      "files": {
+        "BRIEF.md": {
+          "characters": 582,
+          "normalized_utf8_bytes": 582,
+          "sha256": "1a386413641a981f894cc7d2c758c6a7b02cd106d9d7cc2ae875bb43812aa46d"
+        }
+      },
+      "file_count": 1,
+      "characters": 582
+    },
+    "existing-single": {
+      "files": {
+        "application/README.md": {
+          "characters": 392,
+          "normalized_utf8_bytes": 392,
+          "sha256": "d7d97ffac68b20fc825af7a2a1cac4ec2b6c236aa478aa24c0b36b17a5e59ec3"
+        },
+        "application/docs/RUNBOOK.md": {
+          "characters": 192,
+          "normalized_utf8_bytes": 192,
+          "sha256": "14b04f12d0cc96e791d3711db74f319c37eb3531c600bf7a72a24e67ce8cc261"
+        },
+        "application/invoice.py": {
+          "characters": 187,
+          "normalized_utf8_bytes": 187,
+          "sha256": "a48ef8133c1f6f27fa82031ababa83bf93c241d67816cc67887ced084c73a36b"
+        },
+        "application/tests/test_invoice.py": {
+          "characters": 411,
+          "normalized_utf8_bytes": 411,
+          "sha256": "e3cae2ceb567b9dc871326bd3072695bf3096d5669c75e62c7b17930561b7b36"
+        }
+      },
+      "file_count": 4,
+      "characters": 1182
+    },
+    "existing-multiple": {
+      "files": {
+        "README.md": {
+          "characters": 791,
+          "normalized_utf8_bytes": 791,
+          "sha256": "b25af4e0c93c30a9c768ebfc82fd4d841a536724915728b8b5af8723bd8adddc"
+        },
+        "api/docs/adr/0001-payload-v1.md": {
+          "characters": 357,
+          "normalized_utf8_bytes": 357,
+          "sha256": "d4d79283b5fc7391d932e4d4e60be135b512ce4d7ab7c29ab25b31f696211d10"
+        },
+        "api/docs/adr/0002-payload-v2.md": {
+          "characters": 357,
+          "normalized_utf8_bytes": 357,
+          "sha256": "e1609a1efc05eec1d885685427945c0aaf7ea5a0faa3fa70216e1b3bb05571fc"
+        },
+        "api/payload.py": {
+          "characters": 73,
+          "normalized_utf8_bytes": 73,
+          "sha256": "7922a926da4d5690a044433bc00c8ecca284da1073d5d737dbcbaadeae46ff2f"
+        },
+        "api/tests/test_payload.py": {
+          "characters": 212,
+          "normalized_utf8_bytes": 212,
+          "sha256": "d2b6c86f8af026c9162921011e07ce2206743abb025db73891840104d2bac2b1"
+        },
+        "client/README.md": {
+          "characters": 264,
+          "normalized_utf8_bytes": 264,
+          "sha256": "4b8e7d221a446e6d874adcc6a04f3e61e65a851886fafccbca9cf833d5f33bbb"
+        },
+        "client/reader.py": {
+          "characters": 146,
+          "normalized_utf8_bytes": 146,
+          "sha256": "e8f0d8ab13b0715f5e8c99c83c683922a05b08e3a9dcd47b6489103dc1e7b6fc"
+        },
+        "client/tests/test_reader.py": {
+          "characters": 362,
+          "normalized_utf8_bytes": 362,
+          "sha256": "d64e4142ce0ddf2cf729b070bf58752b93452869d4734c4cd839633e36c58022"
+        },
+        "integration_check.py": {
+          "characters": 664,
+          "normalized_utf8_bytes": 664,
+          "sha256": "53a482b7914e3ad2fecb336802b3d10aa26a2058be3cb0e862d3b9fcfd36c449"
+        }
+      },
+      "file_count": 9,
+      "characters": 3226
+    }
+  }
+}

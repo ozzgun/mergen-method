@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "adapter_id": "copilot",
+  "adapter_version": 2,
+  "display_name": "GitHub Copilot CLI",
+  "runtime": {
+    "interface": "cli",
+    "filesystem": "local",
+    "executable": "copilot",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "config": {
+    "home_env": "COPILOT_HOME",
+    "default_dir": ".copilot"
+  },
+  "locations": [
+    {
+      "id": "user-instructions",
+      "kind": "instructions",
+      "scope": "user",
+      "base": "config",
+      "path": "copilot-instructions.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "user-skills",
+      "kind": "skills",
+      "scope": "user",
+      "base": "home",
+      "path": ".agents/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    },
+    {
+      "id": "alternative-user-skills",
+      "kind": "skills",
+      "scope": "user",
+      "base": "home",
+      "path": ".copilot/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    },
+    {
+      "id": "project-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": ".github/copilot-instructions.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-agent-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": "AGENTS.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-claude-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": "CLAUDE.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-skills",
+      "kind": "skills",
+      "scope": "project",
+      "base": "project",
+      "path": ".github/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    },
+    {
+      "id": "project-agent-skills",
+      "kind": "skills",
+      "scope": "project",
+      "base": "project",
+      "path": ".agents/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    },
+    {
+      "id": "project-claude-skills",
+      "kind": "skills",
+      "scope": "project",
+      "base": "project",
+      "path": ".claude/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "shared-skill-root",
+      "status": "observed",
+      "evidence": [
+        "skills-doc",
+        "local-skill-list",
+        "isolated-loading"
+      ],
+      "notes": "Windows 1.0.77 listed all 12 isolated shared skills; a fresh session loaded the marked common policy and adr-writing body. Other skills and broader behavior remain unqualified."
+    },
+    {
+      "id": "skill-symlinks",
+      "status": "unknown",
+      "evidence": [],
+      "notes": "Not established by reviewed sources or the listing; native shared-root delivery avoids needing links."
+    },
+    {
+      "id": "instruction-imports",
+      "status": "unknown",
+      "evidence": [],
+      "notes": "No native @path instruction import established; generate policy content."
+    },
+    {
+      "id": "direct-agents-md",
+      "status": "documented",
+      "evidence": [
+        "instructions-doc"
+      ],
+      "notes": "Instruction sources are combined without a general precedence order; avoid conflicts."
+    },
+    {
+      "id": "explicit-skill-invocation",
+      "status": "documented",
+      "evidence": [
+        "skills-doc",
+        "local-version"
+      ],
+      "notes": "Use /skill-name; native skill list --json is available in the observed release."
+    }
+  ],
+  "delivery": {
+    "instructions": "generated",
+    "skills": "native",
+    "instruction_target": "user-instructions",
+    "skill_target": "user-skills"
+  },
+  "evidence": [
+    {
+      "id": "skills-doc",
+      "kind": "official-docs",
+      "reference": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "instructions-doc",
+      "kind": "official-docs",
+      "reference": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "local-version",
+      "kind": "local-version",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-14",
+      "version": "1.0.77",
+      "platform": "windows-native"
+    },
+    {
+      "id": "local-skill-list",
+      "kind": "native-list",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-14",
+      "version": "1.0.77",
+      "platform": "windows-native"
+    },
+    {
+      "id": "isolated-loading",
+      "kind": "native-load",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-15",
+      "version": "1.0.77",
+      "platform": "windows-native"
+    }
+  ],
+  "verification": {
+    "level": "loaded",
+    "version": "1.0.77",
+    "platform": "windows-native",
+    "evidence": [
+      "local-version",
+      "local-skill-list",
+      "isolated-loading"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_type": "workspace",
+  "workspace_id": "example-workspace",
+  "recorded_at": "2026-11-14T12:00:00+01:00",
+  "lifecycle": "existing",
+  "repository_mode": "single",
+  "repositories": [
+    {"id": "application", "path": ".", "availability": "present", "revision": null, "owner": "Application team", "responsibility": "Own the application and its checks"}
+  ],
+  "documents": [
+    {"id": "runbook", "source": {"repository": "application", "path": "README.md"}, "purpose": "Development commands", "authority": "current"}
+  ],
+  "commands": [
+    {"id": "unit", "repository": "application", "cwd": ".", "argv": ["python", "-B", "-m", "unittest", "discover", "-s", "tests"], "purpose": "Unit checks"}
+  ],
+  "contracts": []
+}

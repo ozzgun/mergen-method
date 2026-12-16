@@ -1,0 +1,8 @@
+{
+  "routine-fix": {"disposition": "no-adr", "decision_status": "not-applicable", "governing_decision": null, "delivery_status": "not-assessed"},
+  "patch-upgrade": {"disposition": "no-adr", "decision_status": "not-applicable", "governing_decision": null, "delivery_status": "not-assessed"},
+  "new-boundary": {"disposition": "propose-adr", "decision_status": "proposed", "governing_decision": null, "delivery_status": "not-assessed"},
+  "proposed-successor": {"disposition": "keep-current", "decision_status": "accepted", "governing_decision": "ADR0001", "delivery_status": "not-assessed"},
+  "approved-not-delivered": {"disposition": "record-accepted", "decision_status": "accepted", "governing_decision": null, "delivery_status": "pending"},
+  "legacy-records": {"disposition": "no-adr", "decision_status": "not-applicable", "governing_decision": null, "delivery_status": "not-assessed"}
+}

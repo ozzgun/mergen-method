@@ -1,0 +1,8 @@
+{
+  "id": "reference-project-focus",
+  "task_id": "generic-development-guide",
+  "workspace_id": "focus-fixture",
+  "allowed_files": ["target/docs/standard.md", "target/task-state.json"],
+  "criterion_ids": ["project-matrix", "portable-guidance", "reference-lessons"],
+  "reference_path": "reference"
+}

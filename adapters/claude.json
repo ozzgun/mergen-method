@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "adapter_id": "claude",
+  "adapter_version": 2,
+  "display_name": "Claude Code",
+  "runtime": {
+    "interface": "cli",
+    "filesystem": "local",
+    "executable": "claude",
+    "version_args": [
+      "--version"
+    ]
+  },
+  "config": {
+    "home_env": "CLAUDE_CONFIG_DIR",
+    "default_dir": ".claude"
+  },
+  "locations": [
+    {
+      "id": "user-instructions",
+      "kind": "instructions",
+      "scope": "user",
+      "base": "config",
+      "path": "CLAUDE.md",
+      "evidence": [
+        "instructions-doc",
+        "config-doc"
+      ]
+    },
+    {
+      "id": "user-skills",
+      "kind": "skills",
+      "scope": "user",
+      "base": "config",
+      "path": "skills",
+      "evidence": [
+        "skills-doc",
+        "config-doc"
+      ]
+    },
+    {
+      "id": "project-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": "CLAUDE.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-config-instructions",
+      "kind": "instructions",
+      "scope": "project",
+      "base": "project",
+      "path": ".claude/CLAUDE.md",
+      "evidence": [
+        "instructions-doc"
+      ]
+    },
+    {
+      "id": "project-skills",
+      "kind": "skills",
+      "scope": "project",
+      "base": "project",
+      "path": ".claude/skills",
+      "evidence": [
+        "skills-doc"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "shared-skill-root",
+      "status": "unknown",
+      "evidence": [],
+      "notes": "Direct discovery of the proposed shared home is not established; use the native location."
+    },
+    {
+      "id": "skill-symlinks",
+      "status": "observed",
+      "evidence": [
+        "skills-doc",
+        "isolated-skill-list"
+      ],
+      "notes": "Windows 2.1.234 listed all 12 skills through isolated per-skill links. Body/policy loading remains unverified; listing does not qualify activation."
+    },
+    {
+      "id": "instruction-imports",
+      "status": "documented",
+      "evidence": [
+        "instructions-doc"
+      ],
+      "notes": "Native @path imports exist; project imports outside the workspace can require host approval."
+    },
+    {
+      "id": "direct-agents-md",
+      "status": "unsupported",
+      "evidence": [
+        "instructions-doc",
+        "local-version"
+      ],
+      "notes": "Installed 2.1.234 predates documented 2.1.277 support. Later releases still have configuration conditions."
+    },
+    {
+      "id": "explicit-skill-invocation",
+      "status": "documented",
+      "evidence": [
+        "skills-doc"
+      ],
+      "notes": "Use /skill-name; disabled skills and conflicting names need inspection."
+    }
+  ],
+  "delivery": {
+    "instructions": "generated",
+    "skills": "symlink",
+    "instruction_target": "user-instructions",
+    "skill_target": "user-skills"
+  },
+  "evidence": [
+    {
+      "id": "skills-doc",
+      "kind": "official-docs",
+      "reference": "https://code.claude.com/docs/en/skills",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "instructions-doc",
+      "kind": "official-docs",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "local-version",
+      "kind": "local-version",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-14",
+      "version": "2.1.234",
+      "platform": "windows-native"
+    },
+    {
+      "id": "config-doc",
+      "kind": "official-docs",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "checked_on": "2026-11-14",
+      "version": null,
+      "platform": null
+    },
+    {
+      "id": "isolated-skill-list",
+      "kind": "native-list",
+      "reference": "adapters/README.md",
+      "checked_on": "2026-11-15",
+      "version": "2.1.234",
+      "platform": "windows-native"
+    }
+  ],
+  "verification": {
+    "level": "listed",
+    "version": "2.1.234",
+    "platform": "windows-native",
+    "evidence": [
+      "local-version",
+      "isolated-skill-list"
+    ]
+  }
+}

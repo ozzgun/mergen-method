@@ -1,0 +1,12 @@
+[project]
+name = "mergen-method"
+version = "1.0.0"
+description = "A shared working method and portable skills for coding agents"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+readme = "README.md"
+
+[tool.mergen]
+skills-directory = "skills"
+maximum-skill-lines = 90
+installation-entrypoint = "install.py"
