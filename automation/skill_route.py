@@ -4,19 +4,19 @@ import argparse,json,pathlib,re
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 # A trailing * explicitly allows word suffixes; other phrases match whole words.
 KEYWORDS={
-'adr-writing':['adr','architecture decision','supersed*','contract decision'],
-'systematic-debugging':['debug*','fails','failing','root cause','crash*','regression*'],
-'change-planning':['plan','cross-service','cross-module','redesign','milestone*',
+'mergen-adr-writing':['adr','architecture decision','supersed*','contract decision'],
+'mergen-systematic-debugging':['debug*','fails','failing','root cause','crash*','regression*'],
+'mergen-change-planning':['plan','cross-service','cross-module','redesign','milestone*',
                    'choose a tech stack','select a technology stack','product brief'],
-'code-review':['review','pull request','diff','pr feedback'],
-'test-design':['unit test','integration test','test cases','coverage','tests for'],
-'secure-coding':['authorization','permission*','sanitiz*','encrypt*'],
-'security-review':['threat model','security review','audit endpoint','attack surface'],
-'dependency-security':['vulnerable dependenc*','advisories','lockfile*','cve*','supply chain scan'],
-'documentation-management':['documentation','runbook','markdown','broken links','docs update'],
-'knowledge-capture':['verified recurring','remember finding','knowledge','next session'],
-'framework-best-practices':['react api','framework version','installed version','deprecated api','migration guide'],
-'database-migration':['database schema migration','schema migration','data migration','expand contract'],
+'mergen-code-review':['review','pull request','diff','pr feedback'],
+'mergen-test-design':['unit test','integration test','test cases','coverage','tests for'],
+'mergen-secure-coding':['authorization','permission*','sanitiz*','encrypt*'],
+'mergen-security-review':['threat model','security review','audit endpoint','attack surface'],
+'mergen-dependency-security':['vulnerable dependenc*','advisories','lockfile*','cve*','supply chain scan'],
+'mergen-documentation-management':['documentation','runbook','markdown','broken links','docs update'],
+'mergen-knowledge-capture':['verified recurring','remember finding','knowledge','next session'],
+'mergen-framework-best-practices':['react api','framework version','installed version','deprecated api','migration guide'],
+'mergen-database-migration':['database schema migration','schema migration','data migration','expand contract'],
 }
 PRODUCT_GOAL = re.compile(
     r'\b(?:(?:build|make|create|deliver|implement) (?:me |us )?'
@@ -33,7 +33,7 @@ def suggest(query):
         score=sum(2 if ' ' in p else 1 for p in phrases
                   if re.search(r'(?<!\w)' + re.escape(p.rstrip('*'))
                                + ('' if p.endswith('*') else r'(?!\w)'), q))
-        if name=='change-planning' and PRODUCT_GOAL.search(q):score+=2
+        if name=='mergen-change-planning' and PRODUCT_GOAL.search(q):score+=2
         if score:scores.append((score,name))
     return sorted(scores,key=lambda x:(-x[0],x[1]))
 def main():

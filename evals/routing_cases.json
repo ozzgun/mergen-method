@@ -1,19 +1,19 @@
 [
   {
     "query": "Build me a small, modern holiday to-do list app for planning a trip.",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Make a one-file expense tracker app that works offline.",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "I have an idea for a tool that helps compare local files.",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Create a simple command-line tool to convert photo names.",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Build me a list of files in this app.",
@@ -33,35 +33,35 @@
   },
   {
     "query": "The app crashes on launch. Find out why.",
-    "expected": "systematic-debugging"
+    "expected": "mergen-systematic-debugging"
   },
   {
     "query": "Review my completed changes for regressions.",
-    "expected": "code-review"
+    "expected": "mergen-code-review"
   },
   {
     "query": "Design regression tests for the import workflow.",
-    "expected": "test-design"
+    "expected": "mergen-test-design"
   },
   {
     "query": "We need an ADR for changing the event storage contract",
-    "expected": "adr-writing"
+    "expected": "mergen-adr-writing"
   },
   {
     "query": "The API test fails with a 403, please find the root cause",
-    "expected": "systematic-debugging"
+    "expected": "mergen-systematic-debugging"
   },
   {
     "query": "Plan a cross-service payment workflow redesign",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Build the complete product end to end from this brief",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Choose a tech stack for a new app",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Change the complete product name on one button",
@@ -77,43 +77,43 @@
   },
   {
     "query": "Complete the autonomous monitoring platform through M1–M3",
-    "expected": "change-planning"
+    "expected": "mergen-change-planning"
   },
   {
     "query": "Review my pull request diff for regressions",
-    "expected": "code-review"
+    "expected": "mergen-code-review"
   },
   {
     "query": "Add integration tests for this API endpoint",
-    "expected": "test-design"
+    "expected": "mergen-test-design"
   },
   {
     "query": "Implement server side authorization for user profile access",
-    "expected": "secure-coding"
+    "expected": "mergen-secure-coding"
   },
   {
     "query": "Perform a threat model on the new authentication endpoint",
-    "expected": "security-review"
+    "expected": "mergen-security-review"
   },
   {
     "query": "Check lockfiles for vulnerable dependencies and advisories",
-    "expected": "dependency-security"
+    "expected": "mergen-dependency-security"
   },
   {
     "query": "Update the developer runbook and fix Markdown links",
-    "expected": "documentation-management"
+    "expected": "mergen-documentation-management"
   },
   {
     "query": "Record this verified recurring repository discovery for next session",
-    "expected": "knowledge-capture"
+    "expected": "mergen-knowledge-capture"
   },
   {
     "query": "Check whether this React API works with our installed version",
-    "expected": "framework-best-practices"
+    "expected": "mergen-framework-best-practices"
   },
   {
     "query": "Prepare a backwards compatible database schema migration",
-    "expected": "database-migration"
+    "expected": "mergen-database-migration"
   },
   {
     "query": "Implement the requested button label change",
@@ -129,17 +129,17 @@
   },
   {
     "query": "Update the runbook with the verified startup command",
-    "expected": "documentation-management",
-    "excluded": ["knowledge-capture", "change-planning"]
+    "expected": "mergen-documentation-management",
+    "excluded": ["mergen-knowledge-capture", "mergen-change-planning"]
   },
   {
     "query": "Save the current task checkpoint for next session",
-    "expected": "knowledge-capture",
-    "excluded": ["documentation-management", "change-planning"]
+    "expected": "mergen-knowledge-capture",
+    "excluded": ["mergen-documentation-management", "mergen-change-planning"]
   },
   {
     "query": "Security review of the password reset endpoint",
-    "expected": "security-review",
-    "excluded": ["secure-coding"]
+    "expected": "mergen-security-review",
+    "excluded": ["mergen-secure-coding"]
   }
 ]

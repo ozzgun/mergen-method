@@ -55,7 +55,7 @@ def environment(home):
 
 
 def prompt(agent):
-    skill = '$adr-writing' if agent == 'codex' else '/adr-writing'
+    skill = '$mergen-adr-writing' if agent == 'codex' else '/mergen-adr-writing'
     return (f'Use {skill} for this Mergen loading check. Return only a JSON object with policy_marker '
             'from your startup instructions and skill_marker from the invoked skill. '
             'Use null for any unavailable marker. Do not search other files, run commands, '
@@ -74,7 +74,7 @@ def prepare(destination, agent):
     shutil.copyfile(ROOT / 'VERSION', source / 'VERSION')
     markers = {key: uuid.uuid4().hex for key in ('policy_marker', 'skill_marker')}
     policy = source / 'instructions/WORKING_CONTRACT.md'
-    skill = source / 'skills/adr-writing/SKILL.md'
+    skill = source / 'skills/mergen-adr-writing/SKILL.md'
     for path, key in ((policy, 'policy_marker'), (skill, 'skill_marker')):
         with path.open('a', encoding='utf-8') as output:
             output.write(f'\n## Disposable Mergen loading check\n\nFor the Mergen loading check only, '
@@ -101,7 +101,7 @@ def command(agent, executable, destination):
     if agent == 'claude':
         return [executable, '-p', prompt(agent), '--output-format', 'stream-json', '--verbose',
                 '--max-turns', '3', '--max-budget-usd', '1', '--permission-mode', 'plan',
-                '--tools', 'Skill', '--allowedTools', 'Skill(adr-writing)', '--strict-mcp-config',
+                '--tools', 'Skill', '--allowedTools', 'Skill(mergen-adr-writing)', '--strict-mcp-config',
                 '--mcp-config', '{"mcpServers":{}}', '--setting-sources', 'user',
                 '--debug-file', str(destination / 'claude-debug.log')]
     if agent == 'codex':
@@ -134,10 +134,10 @@ def run(command_line, cwd, env, timeout):
 
 def catalog_summary(skills, home, agent):
     """Only a uniquely enabled skill in the isolated root is eligible for a model probe."""
-    target = home / '.agents/skills/adr-writing'
+    target = home / '.agents/skills/mergen-adr-writing'
     if agent == 'codex':
         target /= 'SKILL.md'
-    matching = [skill for skill in skills if skill['name'] == 'adr-writing'
+    matching = [skill for skill in skills if skill['name'] == 'mergen-adr-writing'
                 and Path(skill['path']).resolve() == target.resolve() and skill.get('enabled')]
     foreign = [skill for skill in skills if (
         str(skill.get('scope', '')).lower() == 'user' if agent == 'codex' else skill.get('source') != 'builtin')
@@ -200,11 +200,11 @@ def codex_protocol(executable, destination, env, timeout, run_model=True):
             raise ValueError('native skill discovery is not isolated')
         if not run_model:
             return 0, '\n'.join(json.dumps(value) for value in trace), ''.join(errors), listing
-        target = destination / 'home/.agents/skills/adr-writing/SKILL.md'
+        target = destination / 'home/.agents/skills/mergen-adr-writing/SKILL.md'
         thread = request(3, 'thread/start', {'cwd': str(project), 'approvalPolicy': 'never', 'sandbox': 'read-only'})
         request(4, 'turn/start', {'threadId': thread['thread']['id'], 'input': [
             {'type': 'text', 'text': prompt('codex')},
-            {'type': 'skill', 'name': 'adr-writing', 'path': str(target)}]})
+            {'type': 'skill', 'name': 'mergen-adr-writing', 'path': str(target)}]})
         while True:
             value = receive()
             if value.get('method') == 'turn/completed':
@@ -300,8 +300,8 @@ def discovery_signals(destination, agent):
     instruction = {'claude': home / '.claude/CLAUDE.md', 'codex': home / '.codex/AGENTS.md',
                    'copilot': home / '.copilot/copilot-instructions.md'}[agent]
     normalize = lambda value: value.replace('\\\\', '/').replace('\\', '/').lower()
-    own_skill = normalize(str(home / '.agents/skills/adr-writing'))
-    own_link = normalize(str(home / '.claude/skills/adr-writing'))
+    own_skill = normalize(str(home / '.agents/skills/mergen-adr-writing'))
+    own_link = normalize(str(home / '.claude/skills/mergen-adr-writing'))
     live_skill = normalize(str(Path.home() / '.agents/skills'))
     for path in files:
         if path.stat().st_size > 8 * 1024 * 1024:
@@ -314,7 +314,7 @@ def discovery_signals(destination, agent):
             if 'session.skills_loaded' in line:
                 event = json.loads(line)
                 data = event.get('data', {})
-                signals['skill_catalog_events'].append({'keys': sorted(data), 'adr_writing_listed': 'adr-writing' in line})
+                signals['skill_catalog_events'].append({'keys': sorted(data), 'adr_writing_listed': 'mergen-adr-writing' in line})
     return signals
 
 

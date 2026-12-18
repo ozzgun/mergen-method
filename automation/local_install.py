@@ -92,11 +92,11 @@ def check_owned(project, entry):
     shared.check_owned({**entry, 'path': str(target(project, entry['path']))}, portable=True)
 
 
-def check_overrides(project, selected, alternatives):
+def check_overrides(project, selected, alternatives, version=None):
     if 'codex' in selected and (project / 'AGENTS.override.md').exists():
         raise ValueError('AGENTS.override.md takes precedence; reconcile before installation')
     for folder in sorted(alternatives):
-        for name in sorted(shared.skill_names()):
+        for name in sorted(shared.skill_names(version)):
             path = project / folder / name
             shared.safe_parents(path)
             if path.exists() or path.is_symlink():
@@ -190,13 +190,12 @@ def plan(root, project, selected=None, copy_skills=None, remove=False):
                 add(relative, data if copy_skills else link, 'copy' if copy_skills else 'link')
         for relative in sorted(instruction_paths):
             prefix = '../' * (len(PurePosixPath(relative).parts) - 1)
-            payload = (shared.BEGIN + b'# Mergen Method\n\n'
+            payload = (shared.BEGIN + b'# Mergen Method\n\n' + shared.SKILL_NOTE
                 + f'Read the [common working contract]({prefix}.agents/mergen/WORKING_CONTRACT.md) for new projects and substantial work. Apply its skill selection rules within the host instruction hierarchy. Preserve project instructions outside this block.\n\n'.encode()
                 + b'Project-root paths: skills `.agents/skills/`; helpers `.agents/mergen/helpers/`; optional templates `.agents/mergen/templates/`; ownership/version `.agents/mergen/manifest.json`. References to `automation/<helper>` or bare helper filenames resolve to `.agents/mergen/helpers/<helper>` here. Run helpers with Python 3 and an explicit project path.\n\n'
                 + b'For a new project, establish the brief and consequential choices before choosing a stack. For an existing project, inspect current foundations and propose alignment before changing them. Map repository responsibilities and integration order when several repositories form one product. Reuse one existing plan/progress record; instantiate templates only when useful. Installation grants no permission to push, create issues/PRs, merge or deploy.\n' + shared.END)
             add(relative, payload, 'generated')
-        if set(previous) - {e['path'] for e in entries}:
-            raise ValueError('owned catalog changed; remove managed installation first')
+        shared.retire_skills(project, old, entries, changes)
         state = {'schema_version': 1, 'mode': 'project-snapshot', 'adapters': selected,
                  'copy_skills': copy_skills, 'version': (root / 'VERSION').read_text().strip(),
                  'entries': entries, 'source_sha256': shared.digest(shared.encoded(entries))}
@@ -248,7 +247,7 @@ def doctor(project):
             except (OSError, ValueError) as exc:
                 issues.append(str(exc))
         try:
-            check_overrides(project, old['adapters'], layout(ROOT, old['adapters'])[2])
+            check_overrides(project, old['adapters'], layout(ROOT, old['adapters'])[2], old['version'])
         except ValueError as exc:
             issues.append(str(exc))
     return {'integrity': 'conflict' if issues else 'ok' if old else 'not-installed', 'issues': issues,

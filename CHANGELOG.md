@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 — 18 December 2026
+
+- Explain the [six MERGEN principles](docs/METHOD.md#the-mergen-principles) through a checkout retry example.
+- Prefix all 12 skill names with `mergen-` so hosts can keep their own commands, including `code-review` and `security-review`. Update explicit prompts and scripts to use the [new names](docs/INSTALLATION.md#upgrading-from-100-or-101).
+- Upgrade managed 1.0.0 and 1.0.1 installations in place. Check ownership and content before retiring old names. Keep personal skills and instructions.
+- Shorten the skill instructions. Keep the common working contract unchanged.
+- Update the [three-stage comparison](evals/household-inventory.md) with 1.0.2 scores and coverage. Report [global results and additional failure checks](evals/mergen-1.0.2.md#three-stage-benchmark) separately.
+- **19 December documentation update.** Add [Windows discovery evidence](evals/mergen-1.0.2.md#windows-planning-follow-up) and [nine planning runs](evals/mergen-1.0.2.md#how-the-contract-loads) comparing scores and token usage. Installation behavior is unchanged.
+
 ## 1.0.1
 
 - Apply planning guidance automatically to new projects and consequential changes. A small, well-defined task can use a brief internal plan. Resolve consequential gaps before implementation.

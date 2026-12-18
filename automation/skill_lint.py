@@ -17,7 +17,7 @@ def validate(root=ROOT):
             if ':' not in line: errors.append(f'{folder.name}: malformed metadata {line!r}');continue
             key, val=line.split(':',1);fields[key.strip()]=val.strip().strip('"\'')
         name=fields.get('name','');desc=fields.get('description','')
-        if name!=folder.name or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',name):errors.append(f'{folder.name}: invalid/mismatching name')
+        if name!=folder.name or not re.fullmatch(r'mergen-[a-z0-9]+(?:-[a-z0-9]+)*',name):errors.append(f'{folder.name}: expected matching mergen- skill name')
         if not desc or len(desc)>250:errors.append(f'{folder.name}: description must be 1-250 characters')
         if len(value.splitlines())>90:errors.append(f'{folder.name}: over 90 lines')
         for target in re.findall(r'\]\(([^)]+)\)',value):

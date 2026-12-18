@@ -23,4 +23,4 @@ After reviewing a deliberate skill change, generate a separate candidate with `p
 
 Use an empty temporary project and a separate disposable `--global --home` for installer checks. Exercise preview, install, repeat, doctor, conflict, recovery and removal. Verify the unrelated files too. The [evaluation protocols](evals/README.md) describe behavioral checks. No live model call is required for the local suite.
 
-Release maintainers should check [the release guide](RELEASE.md). Contributions follow the [Apache 2.0 license](LICENSE).
+Before packaging, follow the [release documentation checks](RELEASE.md#verify-the-release-documentation) as well as the local checks. Contributions follow the [Apache 2.0 license](LICENSE).

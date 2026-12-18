@@ -1,5 +1,7 @@
 # Evaluations
 
+See the [1.0.2 skill selection results](skill-selection-1.0.2.md) for automatic selection, control tasks and native discovery limits.
+
 The [working-method cases](working-method.md) cover routine autonomy, consequential-choice review, practical regression coverage, combined Markdown recovery, minimal skill selection and precise reporting. They require observed behavior and manual review; adding the protocol is not a live-agent pass. `routing_cases.json` includes no-skill and exclusion cases for the keyword diagnostic only.
 
 The [focus-retention fixture](focus-retention/README.md) adds a staged task, reference-project distraction, clarification, and fresh-session handoff. It includes mechanical artifact checks and a separate behavioral rubric. Use its isolated-workspace protocol; it is not a case for the read-only runner below. Synthetic checker tests do not establish live agent performance.
@@ -10,7 +12,9 @@ The [adapter contract fixture](adapters/README.md) exercises a fictional fourth 
 
 ## Planning, implementation and repairs
 
-The [household inventory benchmark](household-inventory.md) compares Native Codex, two Mergen versions, BMAD and GSD on 25 completed tasks with GPT-6.3 Astra at high reasoning effort. Read the stage scores separately. The report covers testable plans, migration and recovery, retained regression tests, anonymous review, token usage and an interrupted run.
+The [1.0.2 report](mergen-1.0.2.md) separates three studies. Read the [three-stage results](mergen-1.0.2.md#three-stage-benchmark) for implementation and repairs, [four Windows sessions](mergen-1.0.2.md#windows-planning-follow-up) for discovery and [nine new planning sessions](mergen-1.0.2.md#how-the-contract-loads) for quality, consistency and token usage. No earlier score enters the nine-session averages.
+
+The [household inventory benchmark](household-inventory.md) compares Native Codex, three Mergen versions, BMAD and GSD on 30 completed tasks with GPT-6.3 Astra at high reasoning effort. The five 1.0.2 project tasks also appear in the version report. The comparison excludes the five isolated global tasks and both planning follow-ups.
 
 ## Live build comparison
 

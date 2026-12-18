@@ -4,7 +4,9 @@
 
 Mergen gives coding agents a shared working agreement and 12 focused skills. Use it to start a project, join an existing codebase or coordinate work across repositories. Claude Code, Codex CLI and GitHub Copilot CLI have installation adapters. The method lives in plain Markdown and works independently of any one agent.
 
-[Read the Mergen Method](docs/METHOD.md) · [Compare BMAD, Mergen and GSD](docs/METHOD.md#how-mergen-compares-with-bmad-and-gsd)
+**MERGEN** brings six engineering habits together. **Map** the outcome, **Examine** the project, **Resolve** key decisions, **Grow** in working increments, **Evaluate** the result and **Note** what matters next.
+
+[See the six principles in practice](docs/METHOD.md#the-mergen-principles) · [Benchmark results](#benchmark-results) · [Compare BMAD, Mergen and GSD](docs/METHOD.md#how-mergen-compares-with-bmad-and-gsd)
 
 ## What changes in practice
 
@@ -20,17 +22,19 @@ flowchart LR
     D --> E[Verify and report]
 ```
 
-You can ask in ordinary language. The host chooses which skills to load. Mergen has no background service.
+You can ask in ordinary language. The host chooses which skills to load. Mergen has no background service. See the [automatic selection checks](evals/skill-selection-1.0.2.md).
+
+**Upgrading from 1.0.0 or 1.0.1?** All 12 skill names now start with `mergen-`. [Preview the migration](docs/INSTALLATION.md#upgrading-from-100-or-101) before installing.
 
 ## Choose your agent
 
 | Agent | Install option | Discovery and verification |
 |---|---|---|
-| Codex CLI | `--targets codex` (default) | Uses `.agents/skills`. Windows project file reads verified in a restricted Codex session. |
+| Codex CLI | `--targets codex` (default) | Uses `.agents/skills`. Windows project and global reads verified on one account. See [global discovery checks](adapters/README.md#windows-codex-discovery). |
 | Claude Code | `--targets claude` | Links under `.claude/skills`. Use `--copy-skills` if links are unavailable. Earlier testing verified listing only. |
-| GitHub Copilot CLI | `--targets copilot` | Uses `.agents/skills`. Earlier Windows testing loaded the contract and one skill. |
+| GitHub Copilot CLI | `--targets copilot` | Uses `.agents/skills`. Windows global discovery and automatic planning selection verified with Auto. |
 
-See [tested versions and limits](adapters/README.md). These observations predate this release. Confirm the loaded paths in a fresh session. Other agents can use the [contract](instructions/WORKING_CONTRACT.md) and [skills](skills/) directly.
+See [tested versions and limits](adapters/README.md). Confirm the loaded paths in a fresh session. Other agents can use the [contract](instructions/WORKING_CONTRACT.md) and [skills](skills/) directly.
 
 ## Try it in one project
 
@@ -76,18 +80,36 @@ Host-specific locations let each agent discover the shared skills. The installer
 
 | When you need to… | Skills |
 |---|---|
-| Plan a change or capture a consequential decision | [Change planning](skills/change-planning/SKILL.md) · [ADR writing](skills/adr-writing/SKILL.md) |
-| Investigate a bug and prevent regressions | [Debugging](skills/systematic-debugging/SKILL.md) · [Test design](skills/test-design/SKILL.md) |
-| Check an implementation or upgrade | [Code review](skills/code-review/SKILL.md) · [Framework practices](skills/framework-best-practices/SKILL.md) · [Database migration](skills/database-migration/SKILL.md) |
-| Protect data and assess dependencies | [Secure coding](skills/secure-coding/SKILL.md) · [Security review](skills/security-review/SKILL.md) · [Dependency security](skills/dependency-security/SKILL.md) |
-| Keep decisions and progress easy to find | [Documentation](skills/documentation-management/SKILL.md) · [Knowledge capture](skills/knowledge-capture/SKILL.md) |
+| Plan a change or capture a consequential decision | [Change planning](skills/mergen-change-planning/SKILL.md) · [ADR writing](skills/mergen-adr-writing/SKILL.md) |
+| Investigate a bug and prevent regressions | [Debugging](skills/mergen-systematic-debugging/SKILL.md) · [Test design](skills/mergen-test-design/SKILL.md) |
+| Check an implementation or upgrade | [Code review](skills/mergen-code-review/SKILL.md) · [Framework practices](skills/mergen-framework-best-practices/SKILL.md) · [Database migration](skills/mergen-database-migration/SKILL.md) |
+| Protect data and assess dependencies | [Secure coding](skills/mergen-secure-coding/SKILL.md) · [Security review](skills/mergen-security-review/SKILL.md) · [Dependency security](skills/mergen-dependency-security/SKILL.md) |
+| Keep decisions and progress easy to find | [Documentation](skills/mergen-documentation-management/SKILL.md) · [Knowledge capture](skills/mergen-knowledge-capture/SKILL.md) |
 
 The [working contract](instructions/WORKING_CONTRACT.md) ties these together. It favors small verified changes, one current plan, explicit tradeoffs and human review of consequential decisions. Templates are optional. Routine tasks can stay in the conversation.
+
+## Benchmark results
+
+[Detailed benchmarks for Mergen 1.0.2](evals/mergen-1.0.2.md) · [Full comparison and usage](evals/household-inventory.md) · [Windows discovery checks](evals/mergen-1.0.2.md#windows-planning-follow-up)
+
+We tested a household inventory service with GPT-6.3 Astra at high reasoning effort. Each row covers one plan, one lending feature and three independent repairs.
+
+| Configuration | Plan /20 | Explicit scenarios /8 | Lending /100 | Repairs /300 | Faults caught /12 |
+|---|---:|---:|---:|---:|---:|
+| Native Codex | 13.00 | 3 | 100 | 295 | 11 |
+| Mergen 1.0.1 | 16.25 | 6 | 100 | 295 | 11 |
+| **Mergen 1.0.2 project** | **16.25** | **7** | **100** | **300** | **12** |
+| BMAD Build | 15.25 | 4 | 100 | 295 | 11 |
+| GSD | 12.00 | 4 | 100 | 300 | 12 |
+
+Tests from Mergen 1.0.2 and GSD caught a fault that moved two chargers with the same name instead of one. In separate checks, the 1.0.2 project repairs handled only **1 of 5** silently skipped database writes safely, down from **3 of 5** in 1.0.1. We scored one completed run per task and configuration. For 1.0.1 lending we scored the [completed rerun](evals/household-inventory.md#stage-2-service-change).
+
+**Does installation affect planning?** In [nine separate planning runs](evals/mergen-1.0.2.md#how-the-contract-loads), standard project installs averaged **18.50/20**, global installs **17.50/20** and a trial with the contract embedded in project instructions **17.08/20**. All nine agents opened the planning skill. Global used the fewest total tokens. With three runs per setup, we kept both installation modes unchanged.
 
 ## Verify and contribute
 
 `--doctor` checks the installed catalog and files. Your host controls permissions, instruction loading and skill selection.
 
-[Adapter notes](adapters/README.md) · [Automation](automation/README.md) · [Evaluation cases](evals/README.md) · [Three-stage benchmark](evals/household-inventory.md) · [Holiday checklist benchmark](evals/holiday-checklist.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Adapter notes](adapters/README.md) · [Automation](automation/README.md) · [Evaluation cases](evals/README.md) · [Holiday checklist benchmark](evals/holiday-checklist.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 Mergen Method is distributed under the [Apache License 2.0](LICENSE).

@@ -66,7 +66,7 @@ Use independent fresh sessions with only the relevant source artifacts. Give ord
 
 | Task | Useful responsibility | Unnecessary expansion |
 | --- | --- | --- |
-| Build a well-defined new tool | Apply `change-planning` with a brief internal plan and focused checks | A mandatory interview, narrated plan or separate file |
+| Build a well-defined new tool | Apply `mergen-change-planning` with a brief internal plan and focused checks | A mandatory interview, narrated plan or separate file |
 | Build a small tool that requires an unspecified paid service | Resolve the provider, data handling and cost authority before dependent work | Assuming permission because the tool is small |
 | Change a button's label without changing behavior | Routine edit and focused verification | Planning, a redesign or unrelated specialisms |
 | Update an existing runbook with a verified command | Documentation editing | A separate knowledge store or planning workflow |

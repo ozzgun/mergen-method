@@ -18,9 +18,9 @@ The [repository entry point](../AGENTS.md) refers to the same contract used by b
 
 | Boundary | Selection |
 | --- | --- |
-| Planning / checkpointing | Apply `change-planning` automatically for new projects and consequential changes. Use `knowledge-capture` for checkpoints and recovery. Share a task record when needed. |
-| Knowledge / documentation / ADR | Decide whether and where a discovery belongs with `knowledge-capture`; edit a known durable document with `documentation-management`; use `adr-writing` only for a qualifying decision. |
-| Debugging / testing | Diagnose an unknown cause with `systematic-debugging`; design coverage for known behavior with `test-design`. Combine only when both procedures are needed. |
+| Planning / checkpointing | Apply `mergen-change-planning` automatically for new projects and consequential changes. Use `mergen-knowledge-capture` for checkpoints and recovery. Share a task record when needed. |
+| Knowledge / documentation / ADR | Decide whether and where a discovery belongs with `mergen-knowledge-capture`; edit a known durable document with `mergen-documentation-management`; use `mergen-adr-writing` only for a qualifying decision. |
+| Debugging / testing | Diagnose an unknown cause with `mergen-systematic-debugging`; design coverage for known behavior with `mergen-test-design`. Combine only when both procedures are needed. |
 | Secure coding / security review / dependencies | Implement sensitive logic, assess threat/abuse paths, or investigate dependency advisories respectively. Ordinary implementation does not activate all three. |
 
 Scale planning to uncertainty, complexity and risk. A fully specified unit converter can use a brief internal plan and focused checks. If the same tool must send customer data to an unspecified service, resolve that decision first. A label-only change can go straight to a focused edit and check. The [working-method cases](../evals/working-method.md) show how to review these choices. The host controls automatic skill selection.

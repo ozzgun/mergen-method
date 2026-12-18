@@ -64,7 +64,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(b'\r\n' in instructions.read_bytes(), crlf)
                 self.assertEqual(local.doctor(dest)['issues'], [])
                 self.assertEqual(local.plan(ROOT, dest)['changes'], [])
-                skill = dest / '.agents/skills/adr-writing/SKILL.md'
+                skill = dest / '.agents/skills/mergen-adr-writing/SKILL.md'
                 for path in (skill, instructions):
                     old = path.read_bytes()
                     path.write_bytes(old.replace(b'Mergen Method', b'Changed') if path == instructions
@@ -80,7 +80,7 @@ class ReleaseTests(unittest.TestCase):
         for folder in ('.github', '.claude'):
             with self.subTest(folder=folder):
                 project = self.base / ('test' + folder)
-                skill = project / folder / 'skills/change-planning/SKILL.md'
+                skill = project / folder / 'skills/mergen-change-planning/SKILL.md'
                 skill.parent.mkdir(parents=True)
                 skill.write_text('custom')
                 with self.assertRaisesRegex(ValueError, 'collision'):
@@ -125,9 +125,9 @@ class ReleaseTests(unittest.TestCase):
                 path = installer.state_path(folder)
                 state = json.loads(path.read_bytes())
                 state['entries'] = [row for row in state['entries']
-                                    if not row['path'].endswith('change-planning')]
+                                    if not row['path'].endswith('mergen-change-planning')]
                 path.write_bytes(shared.encoded(state))
-                shutil.rmtree(folder / '.agents/skills/change-planning')
+                shutil.rmtree(folder / '.agents/skills/mergen-change-planning')
                 self.assertEqual(installer.doctor(folder)['integrity'], 'conflict')
                 with self.assertRaises(ValueError):
                     installer.read_state(folder)

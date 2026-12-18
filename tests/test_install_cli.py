@@ -54,7 +54,7 @@ class InstallTests(unittest.TestCase):
                              (ROOT / "instructions/WORKING_CONTRACT.md").read_bytes())
             self.assertTrue((folder / "templates/project/docs/adr/template.md").is_file())
             self.assertEqual(len(list((root / ".agents/skills").glob("*/SKILL.md"))), 12)
-            self.assertTrue((root / ".claude/skills/change-planning/SKILL.md").is_file())
+            self.assertTrue((root / ".claude/skills/mergen-change-planning/SKILL.md").is_file())
             # Exercise every adapter's actual entry point and delivered skill body.
             policy = (ROOT / "instructions/WORKING_CONTRACT.md").read_bytes().rstrip()
             entries = json.loads((folder / "manifest.json").read_bytes())["entries"]
@@ -80,7 +80,7 @@ class InstallTests(unittest.TestCase):
             self.cli(*command, "--remove")
             self.assertFalse((folder / "manifest.json").exists())
             self.assertFalse((folder / "templates").exists())
-            self.assertFalse((root / ".agents/skills/code-review").exists())
+            self.assertFalse((root / ".agents/skills/mergen-code-review").exists())
             self.assertTrue((folder / ".install/.gitignore").exists())
         self.assertEqual(*snapshots)
 

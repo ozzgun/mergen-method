@@ -44,7 +44,7 @@ class LoadingQualificationTests(unittest.TestCase):
                 self.assertNotIn(value, prompt)
             installed = (destination / 'home/.codex/AGENTS.md').read_text()
             self.assertIn(fixture['markers']['policy_marker'], installed)
-            skill = destination / 'home/.agents/skills/adr-writing/SKILL.md'
+            skill = destination / 'home/.agents/skills/mergen-adr-writing/SKILL.md'
             self.assertIn(fixture['markers']['skill_marker'], skill.read_text())
             self.assertTrue(qualification.shared_install.doctor(destination / 'home')['integrity'] == 'ok')
             with self.assertRaises(FileExistsError):
@@ -70,7 +70,7 @@ class LoadingQualificationTests(unittest.TestCase):
 
     def test_foreign_skill_rejects_even_a_matching_isolated_catalog(self):
         home = Path(tempfile.gettempdir()) / 'isolated'
-        skills = [{'name': 'adr-writing', 'path': str(home / '.agents/skills/adr-writing/SKILL.md'),
+        skills = [{'name': 'mergen-adr-writing', 'path': str(home / '.agents/skills/mergen-adr-writing/SKILL.md'),
                    'enabled': True, 'scope': 'user'}]
         self.assertTrue(qualification.catalog_summary(skills, home, 'codex')['isolation_ready'])
         skills.append({'name': 'foreign', 'path': str(home.parent / 'live/foreign/SKILL.md'),
@@ -81,7 +81,7 @@ class LoadingQualificationTests(unittest.TestCase):
 
     def test_disabled_or_duplicate_skills_do_not_qualify(self):
         home = Path(tempfile.gettempdir()) / 'isolated'
-        skill = {'name': 'adr-writing', 'path': str(home / '.agents/skills/adr-writing'),
+        skill = {'name': 'mergen-adr-writing', 'path': str(home / '.agents/skills/mergen-adr-writing'),
                  'enabled': False, 'source': 'personal-agents'}
         self.assertFalse(qualification.catalog_summary([skill], home, 'copilot')['isolation_ready'])
         skill['enabled'] = True

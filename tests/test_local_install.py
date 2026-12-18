@@ -68,7 +68,7 @@ class LocalInstallTests(unittest.TestCase):
         self.assertEqual((local.transaction_base(self.project) / '.gitignore').read_bytes(), b'*\n')
 
     def test_foreign_and_edited_artifacts_block_all_changes(self):
-        skill = self.project / '.agents/skills/change-planning/SKILL.md'
+        skill = self.project / '.agents/skills/mergen-change-planning/SKILL.md'
         skill.parent.mkdir(parents=True)
         skill.write_bytes(b'unowned')
         with self.assertRaisesRegex(ValueError, 'unowned'):
@@ -183,8 +183,8 @@ class LocalInstallTests(unittest.TestCase):
         moved = self.project.with_name('linked-move')
         self.project.rename(moved)
         self.assertEqual(local.doctor(moved)['integrity'], 'ok')
-        self.assertEqual((moved / '.claude/skills/change-planning/SKILL.md').read_bytes(),
-                         (moved / '.agents/skills/change-planning/SKILL.md').read_bytes())
+        self.assertEqual((moved / '.claude/skills/mergen-change-planning/SKILL.md').read_bytes(),
+                         (moved / '.agents/skills/mergen-change-planning/SKILL.md').read_bytes())
 
     def test_cli_preview_doctor_and_project_confined_destinations(self):
         result = subprocess.run([sys.executable, str(ROOT / 'install.py'), '--project', str(self.project), '--dry-run'],

@@ -33,8 +33,8 @@ class SharedInstallTests(unittest.TestCase):
         plan = self.plan()
         self.assertFalse(self.home.exists())
         shared.apply(plan)
-        skill = self.home / '.agents/skills/adr-writing'
-        link = self.home / '.claude/skills/adr-writing'
+        skill = self.home / '.agents/skills/mergen-adr-writing'
+        link = self.home / '.claude/skills/mergen-adr-writing'
         self.assertTrue(link.is_symlink())
         # Windows may spell the same temporary directory with an 8.3 alias.
         self.assertTrue(link.samefile(skill))
@@ -53,10 +53,10 @@ class SharedInstallTests(unittest.TestCase):
         self.assertEqual(self.plan()['changes'], [])
         shared.apply(self.plan(remove=True))
         self.assertEqual(path.read_bytes(), original + b'\r\nLater personal note')
-        self.assertFalse((self.home / '.agents/skills/adr-writing').exists())
+        self.assertFalse((self.home / '.agents/skills/mergen-adr-writing').exists())
 
     def test_foreign_skill_and_unowned_marker_block_all_writes(self):
-        path = self.home / '.agents/skills/adr-writing'
+        path = self.home / '.agents/skills/mergen-adr-writing'
         path.mkdir(parents=True)
         (path / 'SKILL.md').write_text('personal')
         with self.assertRaisesRegex(ValueError, 'unowned'):
@@ -71,7 +71,7 @@ class SharedInstallTests(unittest.TestCase):
 
     def test_drift_blocks_update_and_removal(self):
         self.install()
-        path = self.home / '.agents/skills/adr-writing/SKILL.md'
+        path = self.home / '.agents/skills/mergen-adr-writing/SKILL.md'
         path.write_text('local customization')
         self.assertEqual(shared.doctor(self.home)['integrity'], 'conflict')
         for remove in (False, True):
@@ -90,10 +90,10 @@ class SharedInstallTests(unittest.TestCase):
         with patch.object(Path, 'symlink_to', side_effect=OSError('links unavailable')):
             with self.assertRaises(OSError):
                 self.install()
-        self.assertFalse((self.home / '.agents/skills/adr-writing').exists())
+        self.assertFalse((self.home / '.agents/skills/mergen-adr-writing').exists())
         self.assertFalse(shared.state_path(self.home).exists())
         self.install(copy_links=True)
-        self.assertFalse((self.home / '.claude/skills/adr-writing').is_symlink())
+        self.assertFalse((self.home / '.claude/skills/mergen-adr-writing').is_symlink())
         self.assertIn('copy', {e['method'] for e in shared.read_state(self.home)['entries']})
 
     @unittest.skipUnless(sys.platform == 'win32', 'Windows ACLs')
@@ -113,7 +113,7 @@ class SharedInstallTests(unittest.TestCase):
                 self.install(copy_links=True)
         self.assertEqual(path.read_bytes(), b'personal')
         self.assertFalse(shared.state_path(self.home).exists())
-        self.assertFalse((self.home / '.agents/skills/adr-writing').exists())
+        self.assertFalse((self.home / '.agents/skills/mergen-adr-writing').exists())
         self.assertFalse((shared.metadata(self.home) / 'transaction').exists())
 
     def test_failure_mid_commit_rolls_back_all_targets(self):
@@ -130,7 +130,7 @@ class SharedInstallTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 self.install()
         self.assertFalse(shared.state_path(self.home).exists())
-        self.assertFalse((self.home / '.agents/skills/adr-writing').exists())
+        self.assertFalse((self.home / '.agents/skills/mergen-adr-writing').exists())
         self.install()
 
     def test_interruption_requires_recovery(self):
@@ -222,7 +222,7 @@ class SharedInstallTests(unittest.TestCase):
         config = Path(self.temp.name) / 'custom config'
         self.install(copy_links=True, config_roots={'example-local': config})
         self.assertTrue((config / 'POLICY.md').exists())
-        self.assertTrue((config / 'workflows/adr-writing/SKILL.md').exists())
+        self.assertTrue((config / 'workflows/mergen-adr-writing/SKILL.md').exists())
         shared.apply(self.plan(remove=True))
         self.assertFalse((config / 'POLICY.md').exists())
 
@@ -254,7 +254,7 @@ class SharedInstallTests(unittest.TestCase):
         other.parent.mkdir(parents=True)
         other.write_text('personal skill')
         self.install(copy_links=True)
-        collision = self.home / '.copilot/skills/adr-writing/SKILL.md'
+        collision = self.home / '.copilot/skills/mergen-adr-writing/SKILL.md'
         collision.parent.mkdir(parents=True)
         collision.write_text('legacy copy')
         with self.assertRaisesRegex(ValueError, 'alternative skill collision'):
@@ -263,6 +263,23 @@ class SharedInstallTests(unittest.TestCase):
         shared.apply(self.plan(remove=True))
         self.assertEqual(other.read_text(), 'personal skill')
         self.assertEqual(collision.read_text(), 'legacy copy')
+
+    def test_codex_config_override_keeps_one_user_skill_root(self):
+        expected = {f.parent.name for f in (ROOT / 'skills').glob('mergen-*/SKILL.md')}
+        self.assertEqual(len(expected), 12)
+        for custom in (False, True):
+            home = self.home / ('custom' if custom else 'default')
+            config = home / ('custom config' if custom else '.codex')
+            env = {'CODEX_HOME': str(config)} if custom else {}
+            with self.subTest(custom=custom), patch.object(Path, 'home', return_value=home), \
+                    patch('os.environ', env), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(shared.main(['--targets', 'codex', '--json']), 0)
+                self.assertTrue((config / 'AGENTS.md').is_file())
+                self.assertFalse((config / 'skills').exists())
+                self.assertFalse((home / '.codex/skills').exists())
+                actual = {p.parent.name for p in (home / '.agents/skills').glob('*/SKILL.md')}
+                self.assertEqual(actual, expected)
+                self.assertEqual(shared.doctor(home)['integrity'], 'ok')
 
     def test_explicit_home_ignores_live_environment(self):
         with patch('os.environ', {'CODEX_HOME': str(Path(self.temp.name) / 'live')}):
@@ -275,7 +292,7 @@ class SharedInstallTests(unittest.TestCase):
 
     def test_managed_copy_drift_and_unavailable_adapter(self):
         self.install(copy_links=True)
-        (self.home / '.claude/skills/adr-writing/SKILL.md').write_text('custom copy')
+        (self.home / '.claude/skills/mergen-adr-writing/SKILL.md').write_text('custom copy')
         with self.assertRaisesRegex(ValueError, 'drift'):
             self.plan()
         other_home = Path(self.temp.name) / 'unavailable'

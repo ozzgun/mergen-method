@@ -1,17 +1,17 @@
 {
   "algorithm": "sha256",
   "files": {
-    "skills/adr-writing/SKILL.md": "2795659637000830b09aaab8af0975b931c825c2c9b795fe3924035c323f3757",
-    "skills/change-planning/SKILL.md": "37c9c681093b6f7d67546d11237c529c5075436e26fbf3ea9676c8162b44a2a7",
-    "skills/code-review/SKILL.md": "ba58eaf71daa1ce39cc5bec49dd081d15ec39315f6fb74c0d95f4dbd75386d25",
-    "skills/database-migration/SKILL.md": "fb415f969f12c7ddb077ec1702b31cbbe7d58f3a32085f034d913afbe17a2e70",
-    "skills/dependency-security/SKILL.md": "ea08d72ac7c863629021ad6aebd89c7821966aeb82c56e617a5efd153eb4b208",
-    "skills/documentation-management/SKILL.md": "4ecd731e20e280b5f5646c69dfda41af4fec77184815f8917f62a95154bfe521",
-    "skills/framework-best-practices/SKILL.md": "692018982efde8dd472ed815b44fa2027908788df63ae13ce12666edf3d4e562",
-    "skills/knowledge-capture/SKILL.md": "2c68342231edf08ccf85189eb2ea772d0a7dfe31c5192135aa0f8dcefcf0ef73",
-    "skills/secure-coding/SKILL.md": "bcf7aece900b78c45f9987f9c47698532acd9507f7179b4bd115e2480a2e4f93",
-    "skills/security-review/SKILL.md": "b7cdc94546fbdec2adc13c8cfed228540a089d9787ddec8d9c8c149314cc5984",
-    "skills/systematic-debugging/SKILL.md": "41391dcbb76393fb6f2518964490aba1b514edcf2ed0f57d241f722c38b42421",
-    "skills/test-design/SKILL.md": "6cb114b8ab80d4d03bade40ffeca219933fb4f9e96ee47d8bea5b25a69c6a23b"
+    "skills/mergen-adr-writing/SKILL.md": "68561ba121c9ce0f88845c87afca94b0cd5121cf25e5e32dba64f762a0ed008d",
+    "skills/mergen-change-planning/SKILL.md": "58ba18ac192e84d16f4e60d0310e21f7c8041a6920bb605bc755df1dab5b5ffd",
+    "skills/mergen-code-review/SKILL.md": "4bb5a147ca7ff971c71f47191930649e58713b8600e2ea8b555e91bc1f99baff",
+    "skills/mergen-database-migration/SKILL.md": "525a0a8fcf53543e2fa54df03c5cf36d23f1320000565803bf586bd5ae0eea20",
+    "skills/mergen-dependency-security/SKILL.md": "d7d1024b24bd922201bf0ed7422799b955bc75e4490e61f0f0d701e48a2ad600",
+    "skills/mergen-documentation-management/SKILL.md": "91de425091c1ef5cc03a9848dbb9223df78409af68950e13fb06eee70f84cfa4",
+    "skills/mergen-framework-best-practices/SKILL.md": "9ae7de8a932c55e91a4f34a8141e584116ee487c254da420cb2351d55b122e89",
+    "skills/mergen-knowledge-capture/SKILL.md": "c5111e23bfbe94e8cd826accfea6dcc497dd3c58a45085dac2be3387a8deb5f4",
+    "skills/mergen-secure-coding/SKILL.md": "57a6862ea4dc64f74a98d4f2b4b5a8bd15f60925c815fcaa9f517e664d4d72dc",
+    "skills/mergen-security-review/SKILL.md": "19d62cb1f9dec13c63ccf3f7978c60a4aecc116d8c498b840715923d4c6fbfea",
+    "skills/mergen-systematic-debugging/SKILL.md": "b54acb15acb769eacb26ec7c966a655776c855619995e94ac56b26b2cf7e3b74",
+    "skills/mergen-test-design/SKILL.md": "6eb5f663e265a2155d2c1f74f70f6a86c9b11f93ba9dc83830ef2ece5440e978"
   }
 }

@@ -8,6 +8,25 @@ Mergen is a way to develop software with coding agents. It gives the agent three
 
 The [working contract](../instructions/WORKING_CONTRACT.md) sets the shared rules. The project owns its architecture, commands and decisions. The [skills](../README.md#what-the-skills-cover) supply focused procedures when the work calls for them. One agent can investigate a defect, design a regression test and review a fix without switching roles. The host controls skill loading and permissions.
 
+## The MERGEN principles
+
+**Map · Examine · Resolve · Grow · Evaluate · Note**
+
+MERGEN is a reminder of six engineering habits. Scale them to the work and revisit them as evidence changes. A small fix can fit in one exchange. The method requires no separate roles, approval gates or documents for each principle.
+
+Consider the [checkout example](../README.md#what-changes-in-practice).
+
+> Checkout sometimes creates two orders when a customer retries. Find out why and propose a fix. Wait before editing.
+
+| Principle | Purpose | How it applies to checkout |
+|---|---|---|
+| **Map** | Identify the intended outcome and where to stop. | Explain the duplicate and propose a fix. Wait for approval before editing. |
+| **Examine** | Check existing behavior and constraints. | Trace the retry from the button to the stored order. Check whether the client reuses a checkout identifier. Distinguish a suspected lost response from a reproduced failure. |
+| **Resolve** | Settle decisions that affect correctness or risk. | How does a retry differ from a second purchase of the same basket? Check the existing rule. If the choice is open, propose one order per checkout identifier and ask the owner unless they delegated it. |
+| **Grow** | Build in small, working increments. | After approval, handle a retry end to end so it returns the original order. |
+| **Evaluate** | Verify the outcome and failure handling. | Drop the first response after saving. Retry and check the returned order and database count. A new checkout with the same basket must still create a second order. |
+| **Note** | Preserve essential knowledge and the next step. | Record the agreed rule, what passed and which client still needs a check. See the [example checkpoint](#keep-long-tasks-recoverable). |
+
 ## Match the work to the uncertainty
 
 | Situation | What the agent should do |
@@ -19,16 +38,6 @@ The [working contract](../instructions/WORKING_CONTRACT.md) sets the shared rule
 | A change across repositories | Identify the producer, consumers, compatible versions and rollout order. Exercise the shared behavior across the boundary. |
 
 These situations can overlap. A new client for an existing service may need both product discovery and a compatibility check. A clear request can still need careful verification when a mistake would be costly.
-
-## Follow one change through the system
-
-> Checkout sometimes creates two orders when a customer retries. Find out why and propose a fix. Wait before editing.
-
-**Investigate within scope.** Trace the request from the retry button to the stored order. Check whether the client reuses a checkout identifier and how the service handles it. If a response can disappear after the database saves an order, explain how to reproduce that sequence. Distinguish a plausible cause from an observed failure. Stop at the proposal.
-
-**Resolve the decision that changes the fix.** How does the product distinguish a retry from a second intentional purchase with the same basket? Look for an existing contract. If it leaves the question open, recommend a rule and ask the owner unless they delegated the choice.
-
-**After authorization, verify the outcome.** Suppose the agreed rule is one order per checkout identifier. Test a lost response followed by a retry. Verify that the customer gets the original order and the database contains one order. Then check that a new checkout with the same basket can still create a second order. A disabled button alone cannot establish either result.
 
 ## Keep long tasks recoverable
 
@@ -61,7 +70,15 @@ The comparison describes documented workflows as of December 2026. See [How BMad
 
 ### What happened in the household inventory benchmark
 
-The [three-stage comparison](../evals/household-inventory.md) found the clearest difference in how teams could check the proposed work. Mergen 1.0.1 made six of eight scenarios explicit, compared with three for Native Codex. Its plan still scheduled voice input before a prerequisite. All five configurations passed the service change and repair checks. Only GSD kept a test that caught an injected fault affecting a second item with the same name. Each implementation started from a common fixture, so the experiment cannot measure the downstream effect of a better plan.
+In the [three-stage comparison](../evals/household-inventory.md), the Mergen 1.0.2 project plan made seven of eight scenarios explicit, compared with six for 1.0.1 and three for Native Codex. Both Mergen plans scored 16.25/20. The newer plan added a measurable speech target but still omitted a direct check for unauthorized photo access.
+
+All six configurations scored 100/100 for lending. Mergen 1.0.2 and GSD scored 300/300 for repairs. Their tests checked that moving one charger left the other charger with the same name in place. A separate [failure check](../evals/mergen-1.0.2.md#additional-failure-checks) showed why the score needs context. The 1.0.2 project repair could report a successful edit even when the database skipped the location update. Check the saved location, revision and response together.
+
+The isolated global run scored 18/20 for planning, 100/100 for lending and 300/300 for repairs. It required temporary skill links. In [two later Windows comparisons](../evals/mergen-1.0.2.md#windows-planning-follow-up) without those links, each scope led once.
+
+### Why the project contract stays in a file
+
+In [nine fresh planning sessions](../evals/mergen-1.0.2.md#how-the-contract-loads), all three standard project builders read the contract. Embedding it at startup gave more consistent scores, but the standard project plans scored higher on average. The most useful finding concerned delivery. In the third round every plan acknowledged a secure connection requirement, then scheduled setup after voice input. A plan should place each prerequisite before the first milestone that depends on it.
 
 ### What happened in a small build
 

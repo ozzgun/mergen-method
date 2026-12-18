@@ -21,6 +21,14 @@ BEGIN = b'\n\n<!-- mergen:begin -->\n'
 END = b'<!-- mergen:end -->\n'
 HELPERS = ('docs_lint.py', 'security_scan.py', 'framework_inventory.py', 'context_map.py', 'context_recovery.py')
 GENERATOR = 1
+# Frozen release inventory. Never infer old ownership from a directory listing.
+LEGACY_VERSIONS = ('1.0.0', '1.0.1')
+LEGACY_SKILLS = frozenset((
+    'adr-writing', 'change-planning', 'code-review', 'database-migration',
+    'dependency-security', 'documentation-management', 'framework-best-practices',
+    'knowledge-capture', 'secure-coding', 'security-review', 'systematic-debugging', 'test-design',
+))
+SKILL_NOTE = b'In the contract, `change-planning` means `mergen-change-planning`.\n'
 RESOURCE_NAMES = ('helpers', 'templates', 'WORKING_CONTRACT.md', '.gitignore')
 MARKERS = (b'<!-- mergen:', b'<!-- dev-agent-toolkit:')
 
@@ -130,7 +138,9 @@ def block(data):
     raise ValueError('malformed managed marker')
 
 
-def skill_names():
+def skill_names(version=None):
+    if version in LEGACY_VERSIONS:
+        return LEGACY_SKILLS
     catalog = load(ROOT / 'integrations/skill-hashes.json')['files']
     return {Path(name).parent.name for name in catalog if name.endswith('/SKILL.md')}
 
@@ -140,7 +150,7 @@ def verify_catalog(home, state, instructions, skill_roots, *, project=False):
     expected = {base(home) / name: 'resource' for name in RESOURCE_NAMES}
     expected.update({path: 'generated' for path in instructions})
     canonical = home / '.agents/skills'
-    names = skill_names()
+    names = skill_names(state.get('version'))
     for folder in set(skill_roots) | {canonical}:
         if folder == canonical:
             method = 'skill' if project else 'canonical'
@@ -203,6 +213,30 @@ def check_owned(entry, *, portable=False):
         matches = current == entry['fingerprint']
     if not matches:
         raise ValueError(f'owned content drift: {path}')
+
+
+def retire_skills(home, old, entries, changes):
+    # read_state verified the complete catalog and check_owned verified its bytes.
+    # Only retire an exact sibling of its replacement in the same transaction.
+    if not old:
+        return
+    current = {Path(e['path']) for e in entries}
+    for entry in old['entries']:
+        key = Path(entry['path'])
+        if key in current:
+            continue
+        replacement = key.with_name('mergen-' + key.name)
+        if (old['version'] not in LEGACY_VERSIONS or key.name not in LEGACY_SKILLS
+                or entry['method'] not in ('canonical', 'skill', 'copy', 'symlink', 'link')
+                or replacement not in current):
+            raise ValueError('owned paths changed; remove the managed installation first')
+        # Project paths are relative. Global paths are absolute.
+        path = home / key
+        before = fingerprint(path)
+        # A file might change while we prepare its replacement. Bind the
+        # transaction's exact before-image to a fresh ownership check.
+        check_owned({**entry, 'path': str(path)}, portable=old['mode'] == 'project-snapshot')
+        changes.append({'path': str(path), 'before': before, 'after': None, 'payload': None})
 
 
 def plan(root, home, documents, config_roots=None, copy_links=None, remove=False, remove_targets=None):
@@ -293,7 +327,7 @@ def plan(root, home, documents, config_roots=None, copy_links=None, remove=False
         assets = resources(root)
         policy = assets['WORKING_CONTRACT.md']
         generated = (BEGIN + f'<!-- generator: {GENERATOR}; policy-sha256: {digest(policy)} -->\n'.encode()
-                     + policy.rstrip() + b'\n\n## Mergen Method resources\n\n'
+                     + policy.rstrip() + b'\n\n## Mergen Method resources\n\n' + SKILL_NOTE
                      + f'Helper references (`automation/<name>` or bare helper filenames) resolve under `{helper_path}`. Invoke with the Python 3 interpreter for this environment and an explicit project path; do not change the project working directory to the toolkit.\n'.encode()
                      + f'Optional templates: `{base(home) / "templates"}`. Project-local resources take precedence when the project has its own Mergen installation.\n'.encode()
                      + ('Available helpers: ' + ', '.join(f'`{name}`' for name in HELPERS) + '.\n').encode() + END)
@@ -339,10 +373,10 @@ def plan(root, home, documents, config_roots=None, copy_links=None, remove=False
             locations.append({'adapter_id': identity, 'instructions': str(instruction), 'skills': str(skills),
                               'candidates': candidates,
                               'verification': doc['verification'], 'runtime': doc['runtime']})
-        if set(old_entries) - {e['path'] for e in entries}:
-            raise ValueError('owned paths changed; remove the managed installation before changing roots or catalog')
+        retire_skills(home, old, entries, changes)
         # Prevent a custom adapter from nesting one owned artifact inside another.
         paths = [Path(e['path']) for e in entries] + [state_path(home)]
+        paths.extend(Path(c['path']) for c in changes if c['after'] is None)
         if len(set(paths)) != len(paths):
             raise ValueError('overlapping owned targets')
         if any(Path(e['path']).is_relative_to(base(home)) and e['method'] != 'resource' for e in entries):

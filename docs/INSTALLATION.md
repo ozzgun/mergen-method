@@ -51,11 +51,33 @@ User mode respects `CODEX_HOME`, `COPILOT_HOME` and `CLAUDE_CONFIG_DIR`. Overrid
 
 For a custom global adapter, supply `--adapter /absolute/path/manifest.json` on each install or update. See the [adapter contract](ADAPTER_CONTRACT.md). Only use trusted adapter manifests and configuration roots. All transaction targets must be on one filesystem.
 
+## Upgrading from 1.0.0 or 1.0.1
+
+All 12 skills now start with `mergen-`. For example, use `mergen-code-review` or `mergen-security-review` to distinguish Mergen from a host command. Update explicit prompts, paths and scripts. Ordinary requests need no prefix. The installer maps the contract's `change-planning` reference to `mergen-change-planning` in the generated instructions. It creates no short-name aliases.
+
+Use the **1.0.2 installer**. Back up the installation and close active sessions. Run the sequence for the scope you want to upgrade. Omit `--targets` to retain the built-in agent selection and the previous link or copy mode.
+
+```sh
+python install.py --global --dry-run
+python install.py --global
+python install.py --global --doctor
+```
+
+For a project, replace `--global` on each line with `--project ../my-project`. Review the preview before applying it. Expect one new folder per skill and removal of its old managed folder in each delivery location. The installer checks the manifest and managed content first. A modified skill, an incomplete catalog or a name collision blocks the upgrade. Preserve local edits and resolve the reported conflict before retrying. Never delete a whole skills directory.
+
+Each scope is independent. A project pinned to an older release can still expose short names alongside a newer global installation. Check both scopes in a fresh session. If interrupted, use [recovery](#updates-removal-and-interruptions) with the same installer. To roll back, remove the upgraded installation with 1.0.2 first, then reinstall from the earlier release.
+
 ## Using the installation
 
 Open a new agent session in the project. Verify loaded instruction and skill paths using the host's native tools. A successful doctor result only confirms filesystem integrity. Host settings, disabled skills, overrides and same-name global skills can change behavior.
 
-On Windows, new guidance inherits its destination folder's permissions. The installer keeps protected personal instructions separate from this inheritance. To check actual access, ask a fresh agent to read the installed `.agents/mergen/WORKING_CONTRACT.md` and `.agents/skills/change-planning/SKILL.md` and report their headings. Use paths relative to the project or the selected home. A catalog listing alone cannot verify file access.
+**Codex on Windows.** For everyday use, run `py -3 install.py --global --targets codex` under the account that runs Codex. Omit `--home`. Open a fresh session outside any project that installs Mergen. Use `/skills` and look for the 12 `mergen-` names. The shared location is `.agents/skills` under the user profile. A custom `CODEX_HOME` selects the instruction directory.
+
+A normal Windows upgrade exposed all 12 skills without extra links. Use one scope by default. If a project also pins Mergen, Codex can list the same names twice. Check which copy the agent reads before diagnosing a version mismatch.
+
+If the contract loads but skills are missing, compare `py -3 -c "from pathlib import Path; print(Path.home())"` with `[Environment]::GetFolderPath('UserProfile')` in PowerShell. Check for a different account, redirected profile, disabled skills or a Windows/WSL mismatch. A test home can pass `--doctor` while Codex still searches the Windows profile. Use a project install for a project-specific test or a disposable Windows account for global qualification. Avoid duplicate copies under `.codex/skills`. See [Windows discovery evidence](../adapters/README.md#windows-codex-discovery).
+
+On Windows, new guidance inherits its destination folder's permissions. The installer keeps protected personal instructions separate from this inheritance. To check actual access, ask a fresh agent to read the installed `.agents/mergen/WORKING_CONTRACT.md` and `.agents/skills/mergen-change-planning/SKILL.md` and report their headings. Use paths relative to the project or the selected home. A catalog listing alone cannot verify file access.
 
 If an older install is unreadable but ordinary project files are readable, a no-change reinstall preserves the existing permissions. Back up personal text, preview [removal](#updates-removal-and-interruptions), then remove and reinstall the same targets with the fixed installer. Check any remaining user-owned instructions separately. Keep the private `.agents/mergen/.install/` directory restricted.
 

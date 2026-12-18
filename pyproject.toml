@@ -1,6 +1,6 @@
 [project]
 name = "mergen-method"
-version = "1.0.1"
+version = "1.0.2"
 description = "A shared working method and portable skills for coding agents"
 requires-python = ">=3.9"
 license = "Apache-2.0"
